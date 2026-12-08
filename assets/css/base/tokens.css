@@ -1,84 +1,84 @@
+/* Aurora identity (source: Documentos/MySelf/tokens/bp-tokens.css).
+   Primitives are never used directly by components: they go through
+   the semantic layer below, which is remapped per theme.
+   Rule: aurora is the accent, violet is support only. */
+
 :root {
-    /* --- base escura: índigo quase preto --- */
-    --bg: #05041a;
-    --bg-2: #0A0826;
-    --surface: #100D2B;
-    --surface-2: #171338;
+    /* primitives */
+    --bp-ink-950: #05041A;
+    --bp-ink-900: #0E0C2B;
+    --bp-ink-800: #1A1745;
+    --bp-ink-600: #5E5C80;
+    --bp-ink-400: #8B8AA8;
+    --bp-mist-100: #EEF0FF;
+    --bp-mist-50: #F7F8FF;
+    --bp-aurora-500: #2EE6A8;
+    --bp-aurora-700: #0B7F5C;
+    --bp-aurora-100: #D5FBEE;
+    --bp-violet-500: #7C6CFF;
+    --bp-violet-700: #5443E0;
+    --bp-violet-100: #E6E3FF;
+    --bp-white: #FFFFFF;
 
-    --text: #EEEBFF;
-    --muted: #8C88C9;
+    --font-display: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-    --line: rgba(160, 140, 255, .28);
-    --line-2: rgba(170, 152, 255, .5);
+    --radius-control: 10px;
+    --radius-card: 16px;
+    --target-min: 44px;
 
-    /* --- acentos --- */
-    --accent: #7A4DFF;
-    /* violeta elétrico */
-    --accent-2: #2F7BFF;
-    /* azul cobalto */
-    /* fundo de blocos com texto por cima */
-    --accent-surface: #5B30E6;
-    --accent-ink: #FFFFFF;
-    --accent-text: #A68EFF;
-    --magenta: #FF4D8D;
-
-    /* --- brilhos dos efeitos WebGL / glow --- */
-    --glow-a: #6B47FF;
-    --glow-b: #0D38BF;
-    /* aberração cromática dos glitches */
-    --glitch-m: #FF2D9B;
-    --glitch-c: #25E8FF;
-
-    --f-hero: 'Unbounded', 'Space Grotesk', 'Arial Black', sans-serif;
-    --f-display: 'Space Grotesk', sans-serif;
-    --f-body: 'DM Sans', sans-serif;
-    --f-serif: 'Instrument Serif', Georgia, serif;
-    --f-mono: 'JetBrains Mono', monospace;
-
-    /* --- véus do corredor 3D: quanto do fundo cobre as bordas e a
-       base da legenda. Baixo = cena mais limpa. --- */
-    --veil-edge: 62%;
-    --veil-hud: 78%;
-
-    --r: 18px;
-    --r-lg: 28px;
+    --shell: min(1160px, 100% - 2 * clamp(16px, 4vw, 40px));
+    --header-h: 64px;
     --ease: cubic-bezier(.22, 1, .36, 1);
-    --ease-io: cubic-bezier(.65, .05, .36, 1);
-    --shell: min(1440px, 90vw);
+
+    /* semantic layer: dark (default) */
+    --bg: var(--bp-ink-950);
+    --surface: var(--bp-ink-900);
+    --surface-2: var(--bp-ink-800);
+    --text: var(--bp-mist-100);
+    --muted: var(--bp-ink-400);
+    --line: rgba(139, 138, 168, .22);
+    --line-strong: rgba(139, 138, 168, .42);
+
+    --accent: var(--bp-aurora-500);
+    --accent-text: var(--bp-aurora-500);
+    --accent-surface: var(--bp-aurora-500);
+    --accent-ink: var(--bp-ink-950);
+    --accent-soft: rgba(46, 230, 168, .12);
+
+    --support: var(--bp-violet-500);
+    --support-soft: rgba(124, 108, 255, .16);
+
+    --focus: var(--bp-aurora-500);
+    --shadow: 0 24px 48px -32px rgba(0, 0, 0, .8);
+    --glow: radial-gradient(60% 60% at 70% 20%, rgba(124, 108, 255, .22), transparent 70%);
 
     color-scheme: dark;
 }
 
 [data-theme="light"] {
-    --bg: #ECE9FF;
-    --bg-2: #DBD5FA;
-    --surface: #FFFFFF;
-    --surface-2: #F2EEFF;
+    --bg: var(--bp-mist-50);
+    --surface: var(--bp-white);
+    --surface-2: var(--bp-mist-100);
+    --text: var(--bp-ink-950);
+    --muted: var(--bp-ink-600);
+    --line: rgba(94, 92, 128, .2);
+    --line-strong: rgba(94, 92, 128, .4);
 
-    --text: #07051C;
-    --muted: #37325C;
+    /* aurora-500 fails as text on light: aurora-700 instead */
+    --accent: var(--bp-aurora-700);
+    --accent-text: var(--bp-aurora-700);
+    --accent-surface: var(--bp-aurora-700);
+    --accent-ink: var(--bp-white);
+    --accent-soft: rgba(11, 127, 92, .09);
 
-    --line: rgba(70, 48, 170, .22);
-    --line-2: rgba(70, 48, 170, .44);
+    --support: var(--bp-violet-700);
+    --support-soft: var(--bp-violet-100);
 
-    --accent: #5B2EFF;
-    --accent-2: #1557E0;
-    --accent-surface: #4A21E0;
-    --accent-text: #4A21E0;
+    --focus: var(--bp-aurora-700);
+    --shadow: 0 24px 48px -32px rgba(14, 12, 43, .35);
+    --glow: radial-gradient(60% 60% at 70% 20%, rgba(124, 108, 255, .16), transparent 70%);
 
-    --glow-a: #7A4DFF;
-    --glow-b: #2F7BFF;
-
-    /* no claro os véus quase somem: fundo claro por cima da cena
-       vira névoa branca */
-    --veil-edge: 26%;
-    --veil-hud: 66%;
-
-    --shadow: 0 24px 50px -28px rgba(74, 33, 224, .5);
-    --shadow-soft: 0 10px 30px -18px rgba(74, 33, 224, .45);
-
-    /* 'only': impede o "forçar tema escuro" do navegador (Opera, Chrome)
-       de inverter o tema claro — sem isso o fundo vira cinza e o texto
-       branco, por cima de uma cena WebGL que continua clara */
-    color-scheme: only light;
+    color-scheme: light;
 }
