@@ -219,17 +219,23 @@
               <li class="chip">Hibernate Envers</li><li class="chip">Flyway</li><li class="chip">PostgreSQL</li>
               <li class="chip">SmallRye JWT</li><li class="chip">Qute</li><li class="chip">OpenHTMLtoPDF</li>
               <li class="chip">Angular 21</li><li class="chip">PrimeNG</li><li class="chip">AWS Lambda</li>
-              <li class="chip">S3</li><li class="chip">CloudFront</li><li class="chip">Supabase</li>
+              <li class="chip">S3</li><li class="chip">Netlify</li><li class="chip">Supabase</li>
             </ul>
+            <div class="case-links">
+              <!-- TODO(bernardo): the app opens on a login screen; a read-only demo account (shown here) would save recruiters the sign-up -->
+              <a class="btn btn-primary btn-sm" href="https://zela-tcc.netlify.app/" target="_blank" rel="noopener"><span data-i18n="zela.demo">Live app</span>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 14L14 6M7.5 6H14v6.5" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/BernardoPatriarca/zela" target="_blank" rel="noopener" data-i18n="zela.code">Code on GitHub</a>
+            </div>
           </header>
 
           <figure class="arch">
             <!-- wide diagram (≥ 960px) -->
             <svg class="arch-wide" viewBox="0 0 1100 500" role="img" aria-labelledby="arch-title arch-desc">
               <title id="arch-title" data-i18n="arch.title">Zela architecture</title>
-              <desc id="arch-desc" data-i18n="arch.desc">The browser loads the Angular SPA from S3 through CloudFront and signs in
-                with Supabase Auth, which issues a JWT. Every API call goes through API Gateway to the Quarkus API on
-                AWS Lambda, which validates the JWT with SmallRye JWT. Inside the API, REST resources call
+              <desc id="arch-desc" data-i18n="arch.desc">The browser loads the Angular SPA from Netlify and signs in
+                with Supabase Auth, which issues a JWT. Every API call goes through API Gateway (São Paulo region) to the
+                Quarkus API on AWS Lambda, which validates the JWT with SmallRye JWT. Inside the API, REST resources call
                 transactional services, which use Panache repositories; the OFX parser, Hibernate Envers auditing and
                 the Qute to PDF report live there too. Data goes to PostgreSQL on Supabase over JDBC, and generated
                 PDF reports, with their SHA-256 hash, go to S3.</desc>
@@ -250,12 +256,13 @@
               <!-- edge services -->
               <g class="arch-box">
                 <rect x="320" y="30" width="220" height="76" rx="14" />
-                <text x="430" y="62" class="arch-name">CloudFront + S3</text>
-                <text x="430" y="86" class="arch-meta" data-i18n="arch.static">static build · HTTPS</text>
+                <text x="430" y="62" class="arch-name">Netlify</text>
+                <text x="430" y="86" class="arch-meta" data-i18n="arch.static">static build · CDN</text>
               </g>
               <g class="arch-box">
                 <rect x="320" y="212" width="220" height="76" rx="14" />
-                <text x="430" y="256" class="arch-name">API Gateway</text>
+                <text x="430" y="246" class="arch-name">API Gateway</text>
+                <text x="430" y="270" class="arch-meta">sa-east-1</text>
               </g>
               <g class="arch-box">
                 <rect x="320" y="394" width="220" height="76" rx="14" />
@@ -333,9 +340,9 @@
             <!-- tall diagram (< 960px): same content, stacked -->
             <svg class="arch-tall" viewBox="0 0 340 840" role="img" aria-labelledby="arch-title-m arch-desc-m">
               <title id="arch-title-m" data-i18n="arch.title">Zela architecture</title>
-              <desc id="arch-desc-m" data-i18n="arch.desc">The browser loads the Angular SPA from S3 through CloudFront and signs in
-                with Supabase Auth, which issues a JWT. Every API call goes through API Gateway to the Quarkus API on
-                AWS Lambda, which validates the JWT with SmallRye JWT. Inside the API, REST resources call
+              <desc id="arch-desc-m" data-i18n="arch.desc">The browser loads the Angular SPA from Netlify and signs in
+                with Supabase Auth, which issues a JWT. Every API call goes through API Gateway (São Paulo region) to the
+                Quarkus API on AWS Lambda, which validates the JWT with SmallRye JWT. Inside the API, REST resources call
                 transactional services, which use Panache repositories; the OFX parser, Hibernate Envers auditing and
                 the Qute to PDF report live there too. Data goes to PostgreSQL on Supabase over JDBC, and generated
                 PDF reports, with their SHA-256 hash, go to S3.</desc>
@@ -353,8 +360,8 @@
 
               <g class="arch-box">
                 <rect x="20" y="130" width="140" height="70" rx="12" />
-                <text x="90" y="160" class="arch-name arch-name-s">CloudFront + S3</text>
-                <text x="90" y="182" class="arch-meta" data-i18n="arch.staticShort">static · HTTPS</text>
+                <text x="90" y="160" class="arch-name arch-name-s">Netlify</text>
+                <text x="90" y="182" class="arch-meta" data-i18n="arch.staticShort">static · CDN</text>
               </g>
               <g class="arch-box">
                 <rect x="180" y="130" width="140" height="70" rx="12" />
@@ -370,7 +377,8 @@
 
               <g class="arch-box">
                 <rect x="20" y="250" width="300" height="56" rx="12" />
-                <text x="170" y="284" class="arch-name">API Gateway</text>
+                <text x="170" y="276" class="arch-name">API Gateway</text>
+                <text x="170" y="296" class="arch-meta">sa-east-1</text>
               </g>
               <path class="arch-edge arch-edge-main" d="M170 306V346" marker-end="url(#arrow-m)" />
               <text class="arch-label" x="176" y="331" data-i18n="arch.invoke">invokes</text>
@@ -470,18 +478,13 @@
                 <li data-i18n="zela.d6"><strong>Legal deadlines:</strong> each accounting period carries its deadlines, with status
                   and counters on the dashboard.</li>
                 <li data-i18n="zela.d7"><strong>Serverless on a student budget:</strong> the Quarkus API runs on AWS Lambda behind API
-                  Gateway and the Angular 21 SPA on S3 and CloudFront, so idle cost is close to zero.</li>
+                  Gateway in São Paulo, and the Angular 21 SPA is a static build on Netlify, so idle cost is close to zero.</li>
               </ul>
 
             </div>
           </div>
 
           <!-- TODO(bernardo): add 1–2 Zela screenshots (dashboard, reconciliation) as assets/img/work/zela-{480,960,1440}.{avif,webp} + zela-960.jpg -->
-          <footer class="case-links">
-            <a class="btn btn-secondary btn-sm" href="https://github.com/BernardoPatriarca/zela" target="_blank" rel="noopener" data-i18n="zela.code">Code on GitHub</a>
-            <!-- TODO(bernardo): live demo URL with a read-only demo account, then remove `hidden` -->
-            <a class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener" data-i18n="zela.demo" hidden>Live demo</a>
-          </footer>
         </article>
 
         <!-- To add a project: copy one <li class="project card"> below, add its images to assets/img/work/

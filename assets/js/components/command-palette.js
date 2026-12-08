@@ -18,6 +18,7 @@ const buildActions = () => [
     { label: t.switchLang, tag: t.tagAction, run: toggleLang },
     { label: t.toggleTheme, tag: t.tagAction, run: toggleTheme },
     { label: t.backToTop, tag: t.tagAction, run: () => scrollToTarget('#top') },
+    { label: t.openZelaApp, tag: t.tagLink, run: () => openLink('https://zela-tcc.netlify.app/') },
     { label: t.openZela, tag: t.tagLink, run: () => openLink(`${SOCIAL.github}/zela`) },
     { label: t.openGitHub, tag: t.tagLink, run: () => openLink(SOCIAL.github) },
     { label: t.openLinkedIn, tag: t.tagLink, run: () => openLink(SOCIAL.linkedin) }
