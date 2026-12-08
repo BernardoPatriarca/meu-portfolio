@@ -63,10 +63,6 @@
     background: var(--accent);
 }
 
-.status-note {
-    display: block;
-    padding-left: 18px;
-}
 
 .hero h1 {
     font-size: clamp(2.5rem, 1.4rem + 4.6vw, 4.75rem);
@@ -144,9 +140,6 @@
         margin: 0;
     }
 
-    .status-note {
-        padding-left: 0;
-    }
 
 
     .hero h1,
@@ -195,7 +188,7 @@
 
 .case-body {
     display: grid;
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: clamp(24px, 5vw, 56px);
     padding-top: 28px;
 }
@@ -222,11 +215,10 @@
     color: var(--accent);
 }
 
+/* architecture diagram: full width inside the case card, static (no sticky) */
 .arch {
-    align-self: start;
-    position: sticky;
-    top: calc(var(--header-h) + 24px);
-    padding: 20px;
+    margin-top: 28px;
+    padding: clamp(16px, 3vw, 32px);
     border: 1px solid var(--line);
     border-radius: var(--radius-card);
     background: var(--bg);
@@ -234,13 +226,38 @@
 
 .arch svg {
     width: 100%;
-    max-width: 320px;
+    height: auto;
     margin-inline: auto;
+    font-family: var(--font-mono);
+}
+
+.arch .arch-wide {
+    max-width: 1100px;
+}
+
+.arch .arch-tall {
+    display: none;
+    max-width: 420px;
+}
+
+@media (max-width: 959px) {
+    .arch .arch-wide {
+        display: none;
+    }
+
+    .arch .arch-tall {
+        display: block;
+    }
 }
 
 .arch figcaption {
-    margin-top: 12px;
+    margin-top: 16px;
     text-align: center;
+}
+
+.arch text {
+    text-anchor: middle;
+    fill: var(--text);
 }
 
 .arch-box rect {
@@ -248,15 +265,38 @@
     stroke: var(--line-strong);
 }
 
-.arch-core rect {
-    stroke: var(--accent);
-    stroke-width: 1.5;
+.arch-layer rect {
+    fill: var(--surface-2);
 }
 
-.arch-box text {
-    text-anchor: middle;
+.arch-layer text {
+    font-size: 13px;
+}
+
+.arch-group rect {
+    fill: var(--accent-soft);
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-dasharray: 6 5;
+}
+
+/* on the light theme aurora-700 over the tinted group is ~4.4:1, so the
+   title uses the text color there; the dashed accent border carries the accent */
+.arch-group .arch-name {
+    fill: var(--accent-text);
+}
+
+[data-theme="light"] .arch-group .arch-name {
     fill: var(--text);
-    font-family: var(--font-mono);
+}
+
+.arch-chip rect {
+    fill: var(--bg);
+    stroke: var(--line-strong);
+}
+
+.arch-chip text {
+    font-size: 11.5px;
 }
 
 .arch-name {
@@ -264,18 +304,37 @@
     font-weight: 700;
 }
 
-.arch-box .arch-meta {
+.arch-name-s {
+    font-size: 13px;
+}
+
+.arch .arch-meta {
     font-size: 12px;
     fill: var(--muted);
 }
 
-.arch-line {
+.arch-edge {
+    fill: none;
     stroke: var(--muted);
     stroke-width: 1.5;
 }
 
+.arch-edge-main {
+    stroke: var(--accent);
+}
+
 .arch-arrowhead {
     fill: var(--muted);
+}
+
+/* edge labels get a halo in the page color so lines never cross the text */
+.arch .arch-label {
+    font-size: 11px;
+    fill: var(--muted);
+    stroke: var(--bg);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+    paint-order: stroke;
 }
 
 .case-links {
@@ -288,10 +347,6 @@
 @media (max-width: 899px) {
     .case-body {
         grid-template-columns: 1fr;
-    }
-
-    .arch {
-        position: static;
     }
 }
 
