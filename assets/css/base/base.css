@@ -247,3 +247,9 @@ kbd {
         transition-duration: .01ms !important;
     }
 }
+
+/* headings focused by the command menu do not need a ring */
+h1[tabindex="-1"]:focus,
+h2[tabindex="-1"]:focus {
+    outline: none;
+}

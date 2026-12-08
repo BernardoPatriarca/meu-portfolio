@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bernardopatriarca.netlify.app/sitemap.xml
