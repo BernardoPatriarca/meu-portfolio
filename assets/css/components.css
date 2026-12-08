@@ -46,7 +46,7 @@
     display: inline-flex;
     align-items: center;
     min-height: var(--target-min);
-    padding: 0 12px;
+    padding: 0 10px;
     border-radius: var(--radius-control);
     color: var(--muted);
     font-size: .9375rem;
@@ -100,7 +100,7 @@
     margin-top: 20px;
 }
 
-@media (max-width: 1099px) {
+@media (max-width: 1179px) {
     .site-nav,
     .header-actions .btn-resume {
         display: none;
@@ -113,6 +113,48 @@
 
 @media (max-width: 599px) {
     .header-actions .cmdk-btn {
+        display: none;
+    }
+}
+
+/* language switch: EN | PT segmented control */
+.lang-switch {
+    display: inline-flex;
+    border-radius: var(--radius-control);
+    box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.lang-switch button {
+    min-width: var(--target-min);
+    min-height: var(--target-min);
+    padding: 0 8px;
+    border-radius: var(--radius-control);
+    font-family: var(--font-mono);
+    font-size: .8125rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    color: var(--muted);
+    transition: color .2s, background-color .2s;
+}
+
+.lang-switch button:hover {
+    color: var(--text);
+}
+
+.lang-switch button[aria-pressed="true"] {
+    background: var(--surface);
+    color: var(--accent-text);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+/* Portuguese chosen before paint: hide until the dictionary is applied
+   (the inline script lifts this after 2 s no matter what) */
+.i18n-pending body {
+    visibility: hidden;
+}
+
+@media (max-width: 479px) {
+    .brand-name {
         display: none;
     }
 }

@@ -14,6 +14,7 @@ function initMenu() {
         panel.hidden = !open;
     };
     set(false);
+    document.documentElement.addEventListener('langchange', () => set(!panel.hidden));
 
     btn.addEventListener('click', () => set(panel.hidden));
     panel.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
@@ -23,7 +24,7 @@ function initMenu() {
             btn.focus();
         }
     });
-    matchMedia('(min-width: 1100px)').addEventListener('change', e => { if (e.matches) set(false); });
+    matchMedia('(min-width: 1180px)').addEventListener('change', e => { if (e.matches) set(false); });
 }
 
 function initCurrentSection() {

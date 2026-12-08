@@ -14,7 +14,7 @@
 
 ## Who it is for
 
-A recruiter or hiring manager for a remote, international role who has 30 to 90 seconds. The first screen answers who, what and how to reach me. Everything after it is evidence: how I work (spec-driven development with AI agents), one real case study, experience and skills.
+A recruiter or hiring manager for a remote, international role who has 30 to 90 seconds. The first screen answers who, what and how to reach me. Everything after it is evidence of what I know: my main project (Zela, written by hand) in technical detail, experience, the technologies I work with and live GitHub activity.
 
 ## Structure
 
@@ -30,14 +30,15 @@ assets/
 │   ├── base/tokens.css Aurora primitives + semantic tokens per theme
 │   ├── base/base.css   fonts, reset, type, layout, focus
 │   ├── components.css  header, buttons, chips, cards, command menu, toast, footer
-│   └── sections.css    hero, how I build, work, experience, skills, GitHub, contact
+│   └── sections.css    hero, work, experience, skills, GitHub, contact
 └── js/
     ├── main.js         boots the page; everything below the fold is lazy
-    ├── core/           config (data), strings (UI copy), dom helpers, rAF loop
+    ├── core/           config (data), strings (JS copy), i18n, dom helpers, rAF loop
+    ├── i18n/pt.js      Portuguese text for every data-i18n key in index.html
     └── components/     theme, nav, toast, command menu, GitHub, aurora shader
 ```
 
-Page order: hero → How I build → Work (Zela case study, study projects) → Experience → Skills → GitHub → Contact.
+Page order: hero → Work (Zela, other projects) → Experience (jobs, education, languages) → Skills → GitHub (live) → Contact.
 
 ## Identity
 
@@ -49,14 +50,14 @@ Components never use the palette directly. They use the semantic tokens (`--bg`,
 
 - **No build step, on purpose.** CSS is 4 files linked in parallel, not chained `@import`s. JS is native ES modules: theme, nav and copy-email load with the page; the command menu, the GitHub data and the WebGL background load only when needed. The cost is no minification and no content hashes, so CSS and JS revalidate on each visit (ETag) while fonts and brand files cache for a year.
 - **One WebGL element, written by hand.** A slow aurora field behind the hero, about 100 lines with no library. It loads only on desktop with a fine pointer, after the page is idle, never with `prefers-reduced-motion` or Save-Data. It renders at half resolution and pauses offscreen and in background tabs. A CSS gradient is the fallback.
-- **Content works without JS.** The GitHub cards are static HTML; the API only adds language, stars and last update (cached in `sessionStorage`). If the API fails or hits its rate limit, nothing breaks.
+- **Live GitHub activity.** Profile numbers, most used languages and recently updated repositories come from the public API (two requests, cached in `sessionStorage`). If the API fails or hits its rate limit, the section shows a link to the profile instead.
 - **Restraint over effects.** No preloader, intro, custom cursor, scroll-jacking or marquees. Motion is limited to hover transitions and the hero background.
-- **Ready for a second language.** Page copy lives in `index.html`. Strings created by JS live in `assets/js/core/strings.js`, so a Portuguese version means a translated page plus a `pt` object.
+- **English and Portuguese, one page.** English is written in `index.html`; elements marked `data-i18n` / `data-i18n-attr` get their Portuguese text from `assets/js/i18n/pt.js`, loaded only when Portuguese is chosen (EN | PT switch in the header, saved in `localStorage`; the first visit follows the browser language, and `?lang=pt` works in links). Strings created by JS live in `assets/js/core/strings.js`.
 
 ## Accessibility and performance
 
 - One visible `h1`, ordered headings, landmarks, skip link, visible focus ring, 44px targets, theme toggle with `aria-pressed` that follows the OS on first visit, and a keyboard-driven command menu (⌘K / Ctrl K) with focus restore.
-- Lighthouse mobile, local server with gzip: Performance 99, Accessibility 100, Best Practices 100, SEO 100. LCP 1.8 s, CLS 0, 19 requests, ~127 KB on first load. axe-core reports no violations in either theme at 375px or 1440px.
+- Lighthouse mobile, local server with gzip: Performance 99, Accessibility 100, Best Practices 100, SEO 100 in both languages. LCP 1.8 s, CLS 0, about 21 requests and 150 KB on first load. axe-core reports no violations in either theme or language at 375px or 1440px.
 
 ## Running locally
 
@@ -72,7 +73,9 @@ Open <http://localhost:4173>. ES modules do not load from `file://`.
 
 | What | Where |
 | --- | --- |
-| Email, socials, featured repos, command menu sections | `assets/js/core/config.js` |
+| Email, socials, command menu sections, repos hidden from GitHub activity | `assets/js/core/config.js` |
+| Portuguese text | `assets/js/i18n/pt.js` (same key as the `data-i18n` in the page) |
+| A new project card | copy a `<li class="project card">` in `index.html`, add its images and its `pt.js` keys |
 | Text created by JS (toasts, command menu) | `assets/js/core/strings.js` |
 | Colors, radii, fonts | `assets/css/base/tokens.css` |
 | The inline theme script in `<head>` | if you change it, update its `sha256` in the CSP in `netlify.toml` |

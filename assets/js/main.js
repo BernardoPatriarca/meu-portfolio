@@ -1,10 +1,12 @@
 import { $, prefersReducedMotion } from './core/dom.js';
+import { initI18n } from './core/i18n.js';
 import { initTheme } from './components/theme.js';
 import { initNav } from './components/nav.js';
 import { initCopyEmail } from './components/toast.js';
 
-// Above the fold: theme, nav, copy email. Everything else loads on demand.
+// Above the fold: language, theme, nav, copy email. Everything else loads on demand.
 
+initI18n();
 initTheme();
 initNav();
 initCopyEmail();

@@ -1,27 +1,64 @@
-// Every string the JS puts on screen. A Portuguese version would be a `pt`
-// object with the same keys, picked from <html lang>.
+import { currentLang } from './dom.js';
 
-const en = {
-    themeDark: 'Dark theme',
-    menuOpen: 'Open menu',
-    menuClose: 'Close menu',
-    emailCopied: 'Email copied',
-    goTo: label => `Go to ${label}`,
-    tagSection: 'section',
-    tagAction: 'action',
-    tagLink: 'link',
-    copyEmail: 'Copy email address',
-    toggleTheme: 'Switch light or dark theme',
-    downloadResume: 'Download résumé (PDF)',
-    backToTop: 'Back to top',
-    openGitHub: 'Open GitHub profile',
-    openLinkedIn: 'Open LinkedIn profile',
-    openZela: 'Open the Zela repository',
-    noResults: 'No matches.',
-    stars: n => `★ ${n}`,
-    updated: date => `Updated ${date}`,
-    publicRepos: n => `${n} public repositories`
+// Every string the JS puts on screen, per language. Page copy is in
+// index.html (English) and assets/js/i18n/pt.js (Portuguese).
+
+const STRINGS = {
+    en: {
+        themeDark: 'Dark theme',
+        menuOpen: 'Open menu',
+        menuClose: 'Close menu',
+        emailCopied: 'Email copied',
+        goTo: label => `Go to ${label}`,
+        tagSection: 'section',
+        tagAction: 'action',
+        tagLink: 'link',
+        copyEmail: 'Copy email address',
+        toggleTheme: 'Switch light or dark theme',
+        switchLang: 'Ver em português',
+        downloadResume: 'Download resume (PDF)',
+        backToTop: 'Back to top',
+        openGitHub: 'Open GitHub profile',
+        openLinkedIn: 'Open LinkedIn profile',
+        openZela: 'Open the Zela repository',
+        noResults: 'No matches.',
+        stars: n => `★ ${n}`,
+        updated: date => `Updated ${date}`,
+        sections: {
+            work: 'Work', experience: 'Experience',
+            skills: 'Skills', github: 'GitHub', contact: 'Contact'
+        }
+    },
+    pt: {
+        themeDark: 'Tema escuro',
+        menuOpen: 'Abrir menu',
+        menuClose: 'Fechar menu',
+        emailCopied: 'E-mail copiado',
+        goTo: label => `Ir para ${label}`,
+        tagSection: 'seção',
+        tagAction: 'ação',
+        tagLink: 'link',
+        copyEmail: 'Copiar endereço de e-mail',
+        toggleTheme: 'Alternar tema claro ou escuro',
+        switchLang: 'View in English',
+        downloadResume: 'Baixar currículo (PDF)',
+        backToTop: 'Voltar ao topo',
+        openGitHub: 'Abrir perfil no GitHub',
+        openLinkedIn: 'Abrir perfil no LinkedIn',
+        openZela: 'Abrir o repositório do Zela',
+        noResults: 'Nada encontrado.',
+        stars: n => `★ ${n}`,
+        updated: date => `Atualizado em ${date}`,
+        sections: {
+            work: 'Projetos', experience: 'Experiência',
+            skills: 'Tecnologias', github: 'GitHub', contact: 'Contato'
+        }
+    }
 };
 
-export const t = en;
-export const locale = 'en-US';
+/** t.key always reads the current language, falling back to English. */
+export const t = new Proxy({}, {
+    get: (_, key) => STRINGS[currentLang()][key] ?? STRINGS.en[key]
+});
+
+export const locale = () => (currentLang() === 'pt' ? 'pt-BR' : 'en-US');

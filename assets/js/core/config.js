@@ -9,18 +9,10 @@ export const SOCIAL = {
     linkedin: 'https://www.linkedin.com/in/bernardopatriarca/'
 };
 
-// Repos shown in the GitHub section. Order matters. Each one also needs its
-// static card in index.html, so the section works without the API.
-export const FEATURED_REPOS = ['zela', 'meu-portfolio', 'catalogo-filmes-series', 'prime-crm'];
+// Repos left out of "Recently updated" in the GitHub section (forks are always left out).
+export const HIDDEN_REPOS = [GH_USER]; // profile README repo: not a project
 
-// Sections reachable from the command menu.
-export const SECTIONS = [
-    { id: '#how', label: 'How I build' },
-    { id: '#work', label: 'Work' },
-    { id: '#experience', label: 'Experience' },
-    { id: '#skills', label: 'Skills' },
-    { id: '#github', label: 'GitHub' },
-    { id: '#contact', label: 'Contact' }
-];
+// Sections reachable from the command menu (labels in strings.js).
+export const SECTIONS = ['work', 'experience', 'skills', 'github', 'contact'];
 
 export const THEME_COLORS = { dark: '#05041A', light: '#F7F8FF' };

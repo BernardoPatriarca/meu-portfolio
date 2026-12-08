@@ -3,6 +3,9 @@ export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 export const root = document.documentElement;
 
+/** 'pt' or 'en', from <html lang> (set before paint by the inline script). */
+export const currentLang = () => (root.lang.toLowerCase().startsWith('pt') ? 'pt' : 'en');
+
 export const prefersReducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();

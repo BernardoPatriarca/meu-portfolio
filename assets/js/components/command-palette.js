@@ -3,22 +3,27 @@ import { SOCIAL, SECTIONS, RESUME_URL } from '../core/config.js';
 import { t } from '../core/strings.js';
 import { copyEmail } from './toast.js';
 import { toggleTheme } from './theme.js';
+import { toggleLang } from '../core/i18n.js';
 
 // Loaded on first use (⌘K / Ctrl K or the header button), see main.js.
 // Pattern: dialog + combobox input + listbox, with aria-activedescendant.
 
 const openLink = url => window.open(url, '_blank', 'noopener');
 
-const ACTIONS = [
-    ...SECTIONS.map(s => ({ label: t.goTo(s.label), tag: t.tagSection, run: () => scrollToTarget(s.id) })),
+// built on every open, so labels follow the current language
+const buildActions = () => [
+    ...SECTIONS.map(id => ({ label: t.goTo(t.sections[id]), tag: t.tagSection, run: () => scrollToTarget(`#${id}`) })),
     { label: t.copyEmail, tag: t.tagAction, run: copyEmail },
     { label: t.downloadResume, tag: t.tagAction, run: () => { location.href = RESUME_URL; } },
+    { label: t.switchLang, tag: t.tagAction, run: toggleLang },
     { label: t.toggleTheme, tag: t.tagAction, run: toggleTheme },
     { label: t.backToTop, tag: t.tagAction, run: () => scrollToTarget('#top') },
     { label: t.openZela, tag: t.tagLink, run: () => openLink(`${SOCIAL.github}/zela`) },
     { label: t.openGitHub, tag: t.tagLink, run: () => openLink(SOCIAL.github) },
     { label: t.openLinkedIn, tag: t.tagLink, run: () => openLink(SOCIAL.linkedin) }
 ];
+
+let ACTIONS = [];
 
 const modal = $('#cmdk');
 const input = $('#cmdkInput');
@@ -74,6 +79,7 @@ function select(i) {
 export function openPalette() {
     if (!modal.hidden) return;
     returnFocus = document.activeElement;
+    ACTIONS = buildActions();
     modal.hidden = false;
     input.value = '';
     filtered = ACTIONS;

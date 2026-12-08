@@ -22,7 +22,9 @@ export function toggleTheme() {
 
 export function initTheme() {
     const btn = $('#themeBtn');
-    btn?.setAttribute('aria-label', t.themeDark);
+    const label = () => btn?.setAttribute('aria-label', t.themeDark);
+    label();
+    root.addEventListener('langchange', label);
     apply(currentTheme() === 'light' ? 'light' : 'dark');
     btn?.addEventListener('click', toggleTheme);
 }

@@ -19,7 +19,7 @@
   [headers.values]
     # The inline script in <head> sets the theme before first paint. If you
     # change it, update its hash (sha256 of the script body, base64).
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-VE6DeSXKxr8l4tsHrLyvRM9W9il0h5zD+taDy0lPvss='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com; manifest-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-4L6pOUtCVEd2jDzpO3Iw05RKnE+hY+vqipu0MNPTEUs='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com; manifest-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "DENY"

@@ -6,11 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Bernardo Patriarca · Full-Stack Engineer (Java, Angular)</title>
   <meta name="description"
-    content="Full-stack engineer with Java, Quarkus, Spring Boot and Angular. I ship production systems with a spec-driven workflow and AI agents for implementation, review and tests. Open to remote roles." />
+    content="Full-stack engineer with 3 years in Java (Quarkus, Spring Boot), Angular, PostgreSQL and Docker, building business systems for the public and private sector. Open to remote roles." />
   <link rel="canonical" href="https://bernardopatriarca.netlify.app/" />
 
-  <!-- theme before first paint: saved choice, else the OS preference -->
-  <script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)})()</script>
+  <!-- before first paint: theme (saved, else OS) and language (?lang=, saved, else browser).
+       If you edit this script, update its sha256 in the CSP in netlify.toml. -->
+  <script>(function(){var d=document.documentElement,t,l;try{t=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.setAttribute('data-theme',t);var q=/[?&]lang=(en|pt)\b/.exec(location.search);if(q)l=q[1];if(l!=='en'&&l!=='pt')l=/^pt\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'')?'pt':'en';if(l==='pt'){d.lang='pt-BR';d.classList.add('i18n-pending');setTimeout(function(){d.classList.remove('i18n-pending')},2000)}})()</script>
 
   <meta name="theme-color" content="#05041A" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#F7F8FF" media="(prefers-color-scheme: light)" />
@@ -24,18 +25,20 @@
   <meta property="og:site_name" content="Bernardo Patriarca" />
   <meta property="og:title" content="Bernardo Patriarca · Full-Stack Engineer (Java, Angular)" />
   <meta property="og:description"
-    content="I build production web systems with Java and Angular, and ship them through a spec-driven workflow with AI agents. Open to remote roles." />
+    content="Full-stack engineer: Java, Quarkus, Spring Boot, Angular, PostgreSQL and Docker. Open to remote roles." />
   <meta property="og:url" content="https://bernardopatriarca.netlify.app/" />
   <meta property="og:image" content="https://bernardopatriarca.netlify.app/assets/brand/og-1200x630.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Bernardo Patriarca, Full-Stack Engineer" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
   <meta property="profile:first_name" content="Bernardo" />
   <meta property="profile:last_name" content="Patriarca" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Bernardo Patriarca · Full-Stack Engineer (Java, Angular)" />
   <meta name="twitter:description"
-    content="Production web systems with Java and Angular, shipped through a spec-driven workflow with AI agents." />
+    content="Full-stack engineer: Java, Quarkus, Spring Boot, Angular, PostgreSQL and Docker. Open to remote roles." />
   <meta name="twitter:image" content="https://bernardopatriarca.netlify.app/assets/brand/og-1200x630.png" />
 
   <script type="application/ld+json">
@@ -50,7 +53,7 @@
       "https://github.com/BernardoPatriarca",
       "https://www.linkedin.com/in/bernardopatriarca/"
     ],
-    "knowsAbout": ["Java", "Quarkus", "Spring Boot", "Angular", "TypeScript", "PostgreSQL", "Docker", "AWS Lambda", "Spec-driven development", "AI-assisted software development"],
+    "knowsAbout": ["Java", "Quarkus", "Spring Boot", "Hibernate", "Angular", "TypeScript", "PrimeNG", "PostgreSQL", "Docker", "RabbitMQ", "Microservices", "AWS Lambda", "Jenkins", "Grafana", "Prometheus"],
     "knowsLanguage": ["en", "pt-BR"],
     "address": {
       "@type": "PostalAddress",
@@ -70,8 +73,12 @@
   <script type="module" src="/assets/js/main.js"></script>
 </head>
 
+<!-- Translation: English lives here. Elements with data-i18n="key" (content) or
+     data-i18n-attr="attr:key;attr:key" (attributes) are swapped from
+     assets/js/i18n/pt.js when Portuguese is chosen. -->
+
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
   <!-- logo A, defined once and reused (header, footer) -->
   <svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
@@ -87,25 +94,29 @@
 
   <header class="site-header">
     <div class="shell header-inner">
-      <a href="#top" class="brand" aria-label="Bernardo Patriarca, back to top">
+      <a href="#top" class="brand" aria-label="Bernardo Patriarca, back to top" data-i18n-attr="aria-label:brand">
         <svg class="brand-mark" aria-hidden="true"><use href="#logo-a" /></svg>
-        <span>Bernardo Patriarca</span>
+        <span class="brand-name">Bernardo Patriarca</span>
       </a>
 
-      <nav class="site-nav" aria-label="Main">
+      <nav class="site-nav" aria-label="Main" data-i18n-attr="aria-label:nav.label">
         <ul role="list">
-          <li><a href="#how">How I build</a></li>
-          <li><a href="#work">Work</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#work" data-i18n="nav.work">Work</a></li>
+          <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
+          <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+          <li><a href="#github" data-i18n="nav.github">GitHub</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+          <button type="button" data-lang="en" aria-pressed="true" lang="en"><span aria-hidden="true">EN</span><span class="sr-only">English</span></button>
+          <button type="button" data-lang="pt" aria-pressed="false" lang="pt-BR"><span aria-hidden="true">PT</span><span class="sr-only">Português</span></button>
+        </div>
         <button class="icon-btn cmdk-btn" id="cmdkBtn" type="button" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2" /></svg>
-          <span class="sr-only">Open command menu,</span>
+          <span class="sr-only" data-i18n="cmdk.open">Open command menu,</span>
           <kbd id="cmdkKey">Ctrl K</kbd>
         </button>
         <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-pressed="true" aria-label="Dark theme">
@@ -116,23 +127,23 @@
           <svg viewBox="0 0 24 24" class="ic-moon" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z" /></svg>
         </button>
         <!-- TODO(bernardo): add resume.pdf to the repo root -->
-        <a class="btn btn-primary btn-sm btn-resume" href="/resume.pdf" download>Résumé</a>
+        <a class="btn btn-primary btn-sm btn-resume" href="/resume.pdf" download data-i18n="resume.short">Resume</a>
         <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Menu">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
         </button>
       </div>
     </div>
 
-    <nav class="mobile-nav" id="mobileNav" aria-label="Main" hidden>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Main" data-i18n-attr="aria-label:nav.label" hidden>
       <div class="shell">
         <ul role="list">
-          <li><a href="#how">How I build</a></li>
-          <li><a href="#work">Work</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#work" data-i18n="nav.work">Work</a></li>
+          <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
+          <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+          <li><a href="#github" data-i18n="nav.github">GitHub</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
-        <a class="btn btn-primary" href="/resume.pdf" download>Download résumé (PDF)</a>
+        <a class="btn btn-primary" href="/resume.pdf" download data-i18n="resume.download">Download resume (PDF)</a>
       </div>
     </nav>
   </header>
@@ -144,35 +155,33 @@
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="shell hero-inner">
         <div class="hero-text">
-          <p class="status"><span class="status-dot" aria-hidden="true"></span>Open to remote roles · Brazil, UTC−3 <span class="status-note">(overlaps US East and Europe mornings)</span></p>
+          <p class="status"><span class="status-dot" aria-hidden="true"></span><span data-i18n="hero.status">Open to remote roles · Brazil, UTC−3</span> <span class="status-note" data-i18n="hero.statusNote">(overlaps US East and Europe mornings)</span></p>
           <h1 id="hero-title">Bernardo Patriarca</h1>
-          <p class="hero-role">Full-Stack Engineer · Java &amp; Angular</p>
-          <p class="hero-value">I build production web systems with Java and Angular, and I ship them through a
-            spec-driven workflow where AI agents implement, review and test under my specs.</p>
+          <p class="hero-role" data-i18n="hero.role">Full-Stack Engineer · Java &amp; Angular</p>
+          <p class="hero-value" data-i18n="hero.value">I build web systems end to end with Java and Angular: REST APIs in Quarkus and
+            Spring Boot, PostgreSQL data models and Angular + PrimeNG interfaces, shipped in Docker.</p>
 
           <div class="hero-actions">
             <a class="btn btn-primary" href="#work">
-              View work
+              <span data-i18n="hero.viewWork">View work</span>
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </a>
-            <a class="btn btn-secondary" href="/resume.pdf" download>
-              Download résumé (PDF)
-            </a>
+            <a class="btn btn-secondary" href="/resume.pdf" download data-i18n="resume.download">Download resume (PDF)</a>
           </div>
 
           <ul class="hero-links" role="list">
             <li>
-              <a class="icon-btn" href="https://github.com/BernardoPatriarca" rel="me noopener" target="_blank" aria-label="GitHub (opens in a new tab)">
+              <a class="icon-btn" href="https://github.com/BernardoPatriarca" rel="me noopener" target="_blank" aria-label="GitHub (opens in a new tab)" data-i18n-attr="aria-label:a11y.github">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 19.5c-3 .9-3-1.5-4.2-1.8m8.4 3.3v-2.9c0-.8.1-1.2-.4-1.6 2.3-.3 4.6-1.1 4.6-5a3.9 3.9 0 0 0-1.1-2.7 3.6 3.6 0 0 0-.1-2.7s-.9-.3-2.9 1.1a10 10 0 0 0-5 0C6.5 5.8 5.6 6.1 5.6 6.1a3.6 3.6 0 0 0-.1 2.7 3.9 3.9 0 0 0-1.1 2.7c0 3.9 2.3 4.7 4.6 5-.3.3-.5.7-.4 1.1v3" /></svg>
               </a>
             </li>
             <li>
-              <a class="icon-btn" href="https://www.linkedin.com/in/bernardopatriarca/" rel="me noopener" target="_blank" aria-label="LinkedIn (opens in a new tab)">
+              <a class="icon-btn" href="https://www.linkedin.com/in/bernardopatriarca/" rel="me noopener" target="_blank" aria-label="LinkedIn (opens in a new tab)" data-i18n-attr="aria-label:a11y.linkedin">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M7.6 10.6v6.2M11.4 16.8v-3.5a2.35 2.35 0 0 1 4.7 0v3.5M11.4 16.8v-6.2" /><circle cx="7.6" cy="7.5" r=".6" /></svg>
               </a>
             </li>
             <li>
-              <a class="icon-btn" href="mailto:bernardopatriarca2026@gmail.com" aria-label="Email bernardopatriarca2026@gmail.com">
+              <a class="icon-btn" href="mailto:bernardopatriarca2026@gmail.com" aria-label="Email bernardopatriarca2026@gmail.com" data-i18n-attr="aria-label:a11y.email">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" /><path d="M3 6.5l8.1 6a1.5 1.5 0 0 0 1.8 0l8.1-6" /></svg>
               </a>
             </li>
@@ -185,122 +194,10 @@
               sizes="(min-width: 960px) 340px, 140px" />
             <img src="/assets/img/bernardo-640.webp" srcset="/assets/img/bernardo-320.webp 320w, /assets/img/bernardo-640.webp 640w"
               sizes="(min-width: 960px) 340px, 140px" width="640" height="800" fetchpriority="high"
-              alt="Bernardo Patriarca, a young man with glasses and a black T-shirt, taking a mirror photo with his phone" />
+              alt="Bernardo Patriarca, wearing glasses and a black T-shirt, taking a mirror photo with his phone"
+              data-i18n-attr="alt:hero.photoAlt" />
           </picture>
         </figure>
-      </div>
-    </section>
-
-    <!-- HOW I BUILD -->
-    <section class="section" id="how" aria-labelledby="how-title">
-      <div class="shell">
-        <header class="section-head">
-          <p class="eyebrow">Spec-driven development with AI agents</p>
-          <h2 id="how-title">How I build</h2>
-          <p>I write the spec and own the decisions. AI agents (Claude Code with my own skills and subagents)
-            implement, review and test against that spec, and I review every diff before it merges. Most of my
-            time goes into specs, review and verification, not typing code.</p>
-        </header>
-
-        <!-- TODO(bernardo): check each step below matches how you actually work; edit freely -->
-        <ol class="pipeline" role="list">
-          <li class="step">
-            <h3><span class="step-num">01</span> Spec</h3>
-            <dl>
-              <div><dt>I do</dt><dd>Write the problem, acceptance criteria, edge cases and the API and data contracts.</dd></div>
-              <div><dt>Agents do</dt><dd>Challenge the spec and list open questions and missing cases.</dd></div>
-              <div><dt>Output</dt><dd><code>spec.md</code></dd></div>
-            </dl>
-          </li>
-          <li class="step">
-            <h3><span class="step-num">02</span> Plan</h3>
-            <dl>
-              <div><dt>I do</dt><dd>Decide the architecture and trade-offs, then approve or rewrite the plan.</dd></div>
-              <div><dt>Agents do</dt><dd>Read the codebase and draft a technical plan: files to touch, risks, migrations.</dd></div>
-              <div><dt>Output</dt><dd><code>plan.md</code></dd></div>
-            </dl>
-          </li>
-          <li class="step">
-            <h3><span class="step-num">03</span> Tasks</h3>
-            <dl>
-              <div><dt>I do</dt><dd>Cut and order the work into changes small enough to review.</dd></div>
-              <div><dt>Agents do</dt><dd>Break the plan into tasks with a done criterion each.</dd></div>
-              <div><dt>Output</dt><dd><code>tasks.md</code> checklist</dd></div>
-            </dl>
-          </li>
-          <li class="step">
-            <h3><span class="step-num">04</span> Agent implementation</h3>
-            <dl>
-              <div><dt>I do</dt><dd>Steer, answer questions and keep the scope to the spec.</dd></div>
-              <div><dt>Agents do</dt><dd>Implement task by task on a branch, following project skills for conventions and commands.</dd></div>
-              <div><dt>Output</dt><dd>Small commits on a feature branch</dd></div>
-            </dl>
-          </li>
-          <li class="step">
-            <h3><span class="step-num">05</span> AI code review</h3>
-            <dl>
-              <div><dt>I do</dt><dd>Triage the findings and decide what gets fixed.</dd></div>
-              <div><dt>Agents do</dt><dd>A separate reviewer checks the diff against the spec for bugs, security and conventions.</dd></div>
-              <div><dt>Output</dt><dd>Review comments on the pull request</dd></div>
-            </dl>
-          </li>
-          <li class="step">
-            <h3><span class="step-num">06</span> Tests</h3>
-            <dl>
-              <div><dt>I do</dt><dd>Decide what must be covered and check that tests fail for the right reason.</dd></div>
-              <div><dt>Agents do</dt><dd>Write unit and integration tests from the acceptance criteria and run the suite.</dd></div>
-              <div><dt>Output</dt><dd>Tests and a green CI run</dd></div>
-            </dl>
-          </li>
-          <li class="step">
-            <h3><span class="step-num">07</span> Human review and merge</h3>
-            <dl>
-              <div><dt>I do</dt><dd>Read the final diff, run the feature myself and merge.</dd></div>
-              <div><dt>Agents do</dt><dd>Nothing. This step is mine.</dd></div>
-              <div><dt>Output</dt><dd>A merged PR linked to its spec</dd></div>
-            </dl>
-          </li>
-        </ol>
-
-        <div class="evidence">
-          <h3>See it in practice</h3>
-          <ul class="evidence-list" role="list">
-            <li>
-              <a class="evidence-link" href="https://github.com/BernardoPatriarca/zela" target="_blank" rel="noopener">
-                <span class="evidence-kind mono">Repository</span>
-                <span class="evidence-title">Zela, the project in the case study below</span>
-              </a>
-            </li>
-            <!-- TODO(bernardo): publish specs/ in the Zela repo, then remove `hidden` -->
-            <li hidden>
-              <a class="evidence-link" href="https://github.com/BernardoPatriarca/zela/tree/main/specs" target="_blank" rel="noopener">
-                <span class="evidence-kind mono">Specs</span>
-                <span class="evidence-title">The spec, plan and tasks behind each Zela feature</span>
-              </a>
-            </li>
-            <!-- TODO(bernardo): commit CLAUDE.md and .claude/ (skills, agents) to Zela, then remove `hidden` -->
-            <li hidden>
-              <a class="evidence-link" href="https://github.com/BernardoPatriarca/zela/blob/main/CLAUDE.md" target="_blank" rel="noopener">
-                <span class="evidence-kind mono">Agent setup</span>
-                <span class="evidence-title">CLAUDE.md, custom skills and subagents</span>
-              </a>
-            </li>
-            <!-- TODO(bernardo): link one real PR that shows AI review comments and your fixes, then remove `hidden` -->
-            <li hidden>
-              <a class="evidence-link" href="https://github.com/BernardoPatriarca/zela/pulls?q=is%3Apr" target="_blank" rel="noopener">
-                <span class="evidence-kind mono">Pull request</span>
-                <span class="evidence-title">A feature PR with AI review and the fixes that followed</span>
-              </a>
-            </li>
-            <!-- TODO(bernardo): write-up URL (LinkedIn article or dev.to post), then remove `hidden` -->
-            <li hidden>
-              <a class="evidence-link" href="#" target="_blank" rel="noopener">
-                <span class="evidence-kind mono">Write-up</span>
-                <span class="evidence-title">How I ship features with specs and AI agents</span>
-              </a>
-            </li>
-          </ul>
-        </div>
       </div>
     </section>
 
@@ -308,65 +205,67 @@
     <section class="section" id="work" aria-labelledby="work-title">
       <div class="shell">
         <header class="section-head">
-          <p class="eyebrow">Selected work</p>
-          <h2 id="work-title">Work</h2>
+          <p class="eyebrow" data-i18n="work.eyebrow">Selected work</p>
+          <h2 id="work-title" data-i18n="work.title">Work</h2>
         </header>
 
         <article class="case card" aria-labelledby="zela-title">
           <header class="case-head">
-            <p class="mono muted">Case study · Final-year project, Information Systems (UNIMATER)</p>
+            <p class="mono muted" data-i18n="zela.meta">Main project · Final-year project, Information Systems (UNIMATER) · written by hand</p>
             <h3 id="zela-title">Zela</h3>
-            <p class="case-lead">Financial records and court accountability for legal guardians in Brazil.</p>
+            <p class="case-lead" data-i18n="zela.lead">Financial records and court accountability for legal guardians in Brazil.</p>
             <ul class="chips" role="list" aria-label="Stack">
-              <li class="chip">Java 21</li><li class="chip">Quarkus</li><li class="chip">Angular</li>
-              <li class="chip">PrimeNG</li><li class="chip">PostgreSQL</li><li class="chip">AWS Lambda</li>
-              <li class="chip">CloudFront</li>
+              <li class="chip">Java 21</li><li class="chip">Quarkus</li><li class="chip">Hibernate ORM Panache</li>
+              <li class="chip">Hibernate Envers</li><li class="chip">Flyway</li><li class="chip">PostgreSQL</li>
+              <li class="chip">SmallRye JWT</li><li class="chip">Qute</li><li class="chip">OpenHTMLtoPDF</li>
+              <li class="chip">Angular 21</li><li class="chip">PrimeNG</li><li class="chip">AWS Lambda</li>
+              <li class="chip">S3</li><li class="chip">CloudFront</li><li class="chip">Supabase</li>
             </ul>
           </header>
 
           <div class="case-body">
             <div class="case-text prose">
-              <h4>Problem</h4>
-              <p>Court-appointed guardians have to account to the court, period after period, for every expense
+              <h4 data-i18n="zela.problem.h">Problem</h4>
+              <p data-i18n="zela.problem">Court-appointed guardians have to account to the court, period after period, for every expense
                 of the person in their care. In practice that means spreadsheets, paper receipts and loose bank
                 statements, assembled by hand into a report that each court district formats its own way.</p>
 
-              <h4>My role</h4>
-              <!-- TODO(bernardo): confirm you are the only developer -->
-              <p>I designed and built it end to end: product scope, data model, Quarkus API, Angular front end and
-                the AWS deployment. Defense in December 2026.</p>
+              <h4 data-i18n="zela.role.h">My role</h4>
+              <p data-i18n="zela.role">I am building it by hand, end to end: product scope, data model, Quarkus API, Angular front end
+                and the AWS deployment. It is my main project right now, with the defense in December 2026.</p>
 
-              <h4>Key decisions</h4>
+              <h4 data-i18n="zela.decisions.h">Technical decisions</h4>
               <ul>
-                <li><strong>Bank reconciliation:</strong> OFX statements are imported and matched against the
-                  recorded entries automatically; whatever does not match is left for the guardian to review.</li>
-                <li><strong>Deterministic PDF report:</strong> rendered from an HTML template, with a SHA-256 hash
-                  stored for every report, so a court clerk can check a file was not altered.</li>
-                <li><strong>Audit trail:</strong> every change to financial records is versioned with who changed
-                  what and when.</li>
-                <li><strong>Legal deadlines:</strong> each accounting period carries its deadlines, with status and
-                  counters on the dashboard.</li>
-                <li><strong>Serverless on a student budget:</strong> the API runs on Lambda behind API Gateway and
-                  the SPA on S3 and CloudFront, so idle cost is close to zero.</li>
+                <li data-i18n="zela.d1"><strong>Bank statement import:</strong> an OFX parser written from scratch with the JDK only,
+                  using <code>BigDecimal</code> for money and strict date parsing. Imported transactions are reconciled
+                  against recorded entries; whatever does not match is left for the guardian to review.</li>
+                <li data-i18n="zela.d2"><strong>Accountability report:</strong> a Qute HTML template rendered to PDF with
+                  OpenHTMLtoPDF and stored on S3, with a SHA-256 hash recorded for each report so anyone can check the
+                  file was not altered.</li>
+                <li data-i18n="zela.d3"><strong>Audit trail:</strong> Hibernate Envers versions every financial record, and a custom
+                  <code>RevisionListener</code> stamps each revision with the user taken from the JWT.</li>
+                <li data-i18n="zela.d4"><strong>Persistence:</strong> Hibernate ORM with Panache repositories, Bean Validation on the
+                  DTOs and a versioned schema with Flyway migrations.</li>
+                <li data-i18n="zela.d5"><strong>Auth and API:</strong> Supabase issues the JWT, the API validates it with SmallRye JWT,
+                  and the endpoints are documented with OpenAPI.</li>
+                <li data-i18n="zela.d6"><strong>Legal deadlines:</strong> each accounting period carries its deadlines, with status
+                  and counters on the dashboard.</li>
+                <li data-i18n="zela.d7"><strong>Serverless on a student budget:</strong> the Quarkus API runs on AWS Lambda behind API
+                  Gateway and the Angular 21 SPA on S3 and CloudFront, so idle cost is close to zero.</li>
               </ul>
 
-              <h4>Status</h4>
+              <h4 data-i18n="zela.status.h">Status</h4>
               <!-- TODO(bernardo): keep done/next honest as the project moves -->
-              <p><strong>Done:</strong> cases and accounting periods, bank accounts, categories and entries, OFX
+              <p data-i18n="zela.status"><strong>Done:</strong> cases and accounting periods, bank accounts, categories and entries, OFX
                 import, automatic reconciliation, the accountability report with its hash, audit trail, deadlines
                 and the dashboard.<br />
                 <strong>Next:</strong> CSV import, email alerts for deadlines, automated tests and CI.</p>
-
-              <h4>How I used specs and agents</h4>
-              <!-- TODO(bernardo): replace with one concrete example, e.g. the reconciliation feature: spec → plan → PR -->
-              <p>Features were specified first and implemented and reviewed with AI agents, following the
-                workflow above. I reviewed and merged every change.</p>
             </div>
 
             <figure class="arch">
               <svg viewBox="0 0 300 392" role="img" aria-labelledby="arch-title arch-desc">
-                <title id="arch-title">Zela architecture</title>
-                <desc id="arch-desc">The Angular single-page app is served from S3 through CloudFront. It calls
+                <title id="arch-title" data-i18n="arch.title">Zela architecture</title>
+                <desc id="arch-desc" data-i18n="arch.desc">The Angular single-page app is served from S3 through CloudFront. It calls
                   API Gateway, which invokes the Quarkus API on AWS Lambda. The API stores data in PostgreSQL on
                   Supabase.</desc>
                 <defs>
@@ -394,38 +293,41 @@
                 <g class="arch-box">
                   <rect x="20" y="312" width="260" height="64" rx="12" />
                   <text x="150" y="340" class="arch-name">PostgreSQL</text>
-                  <text x="150" y="360" class="arch-meta">Supabase · Flyway migrations</text>
+                  <text x="150" y="360" class="arch-meta" data-i18n="arch.db">Supabase · Flyway migrations</text>
                 </g>
               </svg>
-              <figcaption class="mono muted">Architecture. Auth uses Supabase JWTs validated by the API.</figcaption>
+              <figcaption class="mono muted" data-i18n="arch.caption">Architecture. Auth uses Supabase JWTs validated by the API.</figcaption>
             </figure>
           </div>
 
           <!-- TODO(bernardo): add 1–2 Zela screenshots (dashboard, reconciliation) as assets/img/work/zela-{480,960,1440}.{avif,webp} + zela-960.jpg -->
           <footer class="case-links">
-            <a class="btn btn-secondary btn-sm" href="https://github.com/BernardoPatriarca/zela" target="_blank" rel="noopener">Code on GitHub</a>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/BernardoPatriarca/zela" target="_blank" rel="noopener" data-i18n="zela.code">Code on GitHub</a>
             <!-- TODO(bernardo): live demo URL with a read-only demo account, then remove `hidden` -->
-            <a class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener" hidden>Live demo</a>
+            <a class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener" data-i18n="zela.demo" hidden>Live demo</a>
           </footer>
         </article>
 
-        <h3 class="subhead">Study projects</h3>
+        <!-- To add a project: copy one <li class="project card"> below, add its images to assets/img/work/
+             (480/960/1440 AVIF + WebP, 960 JPG) and its Portuguese text to assets/js/i18n/pt.js -->
+        <h3 class="subhead" data-i18n="work.other">Other projects</h3>
         <ul class="projects" role="list">
           <li class="project card">
             <picture>
               <source type="image/avif" srcset="/assets/img/work/catalogo-480.avif 480w, /assets/img/work/catalogo-960.avif 960w, /assets/img/work/catalogo-1440.avif 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
               <source type="image/webp" srcset="/assets/img/work/catalogo-480.webp 480w, /assets/img/work/catalogo-960.webp 960w, /assets/img/work/catalogo-1440.webp 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
               <img src="/assets/img/work/catalogo-960.jpg" width="960" height="1078" loading="lazy" decoding="async"
-                alt="Catalog dashboard: a featured title, totals for films, series and ratings, and a chart of titles by genre" />
+                alt="Catalog dashboard: a featured title, totals for films, series and ratings, and a chart of titles by genre"
+                data-i18n-attr="alt:p1.alt" />
             </picture>
             <div class="project-body">
-              <h4>Movie and series catalog</h4>
-              <p>Catalog with titles, genres and cast, ratings with comments, a statistics dashboard and advanced search.</p>
+              <h4 data-i18n="p1.title">Movie and series catalog</h4>
+              <p data-i18n="p1.desc">Catalog with titles, genres and cast, ratings with comments, a statistics dashboard and advanced search.</p>
               <ul class="chips" role="list" aria-label="Stack">
                 <li class="chip">Java</li><li class="chip">Quarkus</li><li class="chip">Angular</li><li class="chip">PrimeNG</li><li class="chip">PostgreSQL</li><li class="chip">Flyway</li>
               </ul>
               <!-- TODO(bernardo): live demo URL if you deploy it -->
-              <a class="link project-link" href="https://github.com/BernardoPatriarca/catalogo-filmes-series" target="_blank" rel="noopener">Code<span class="sr-only"> for the movie and series catalog</span> ↗</a>
+              <a class="link project-link" href="https://github.com/BernardoPatriarca/catalogo-filmes-series" target="_blank" rel="noopener" data-i18n="p1.code">Code<span class="sr-only"> for the movie and series catalog</span> ↗</a>
             </div>
           </li>
           <li class="project card">
@@ -433,15 +335,16 @@
               <source type="image/avif" srcset="/assets/img/work/multi-480.avif 480w, /assets/img/work/multi-960.avif 960w, /assets/img/work/multi-1440.avif 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
               <source type="image/webp" srcset="/assets/img/work/multi-480.webp 480w, /assets/img/work/multi-960.webp 960w, /assets/img/work/multi-1440.webp 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
               <img src="/assets/img/work/multi-960.jpg" width="960" height="853" loading="lazy" decoding="async"
-                alt="Reports screen with summary cards, a six-month income and expense chart and spending by category" />
+                alt="Reports screen with summary cards, a six-month income and expense chart and spending by category"
+                data-i18n-attr="alt:p2.alt" />
             </picture>
             <div class="project-body">
               <h4>Multi Plataform</h4>
-              <p>Login and user management for web and mobile from one codebase, with JWT auth on a Spring Boot API.</p>
+              <p data-i18n="p2.desc">Login and user management for web and mobile from one codebase, with JWT auth on a Spring Boot API.</p>
               <ul class="chips" role="list" aria-label="Stack">
                 <li class="chip">Java</li><li class="chip">Spring Boot</li><li class="chip">Angular</li><li class="chip">Ionic</li><li class="chip">PostgreSQL</li><li class="chip">Flyway</li>
               </ul>
-              <a class="link project-link" href="https://github.com/BernardoPatriarca/multi-plataform" target="_blank" rel="noopener">Code<span class="sr-only"> for Multi Plataform</span> ↗</a>
+              <a class="link project-link" href="https://github.com/BernardoPatriarca/multi-plataform" target="_blank" rel="noopener" data-i18n="p2.code">Code<span class="sr-only"> for Multi Plataform</span> ↗</a>
             </div>
           </li>
           <li class="project card">
@@ -449,15 +352,16 @@
               <source type="image/avif" srcset="/assets/img/work/prime-480.avif 480w, /assets/img/work/prime-960.avif 960w, /assets/img/work/prime-1440.avif 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
               <source type="image/webp" srcset="/assets/img/work/prime-480.webp 480w, /assets/img/work/prime-960.webp 960w, /assets/img/work/prime-1440.webp 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
               <img src="/assets/img/work/prime-960.jpg" width="960" height="600" loading="lazy" decoding="async"
-                alt="CRM dashboard with revenue, pipeline and win-rate cards and a 12-month trend chart" />
+                alt="CRM dashboard with revenue, pipeline and win-rate cards and a 12-month trend chart"
+                data-i18n-attr="alt:p3.alt" />
             </picture>
             <div class="project-body">
               <h4>Prime CRM</h4>
-              <p>Configurable CRM with authentication, a dashboard and a sales pipeline.</p>
+              <p data-i18n="p3.desc">Configurable CRM with authentication, a dashboard and a sales pipeline.</p>
               <ul class="chips" role="list" aria-label="Stack">
                 <li class="chip">Java</li><li class="chip">Spring Boot</li><li class="chip">Angular</li><li class="chip">PrimeNG</li><li class="chip">PostgreSQL</li>
               </ul>
-              <a class="link project-link" href="https://github.com/BernardoPatriarca/prime-crm" target="_blank" rel="noopener">Code<span class="sr-only"> for Prime CRM</span> ↗</a>
+              <a class="link project-link" href="https://github.com/BernardoPatriarca/prime-crm" target="_blank" rel="noopener" data-i18n="p3.code">Code<span class="sr-only"> for Prime CRM</span> ↗</a>
             </div>
           </li>
         </ul>
@@ -468,47 +372,48 @@
     <section class="section" id="experience" aria-labelledby="exp-title">
       <div class="shell">
         <header class="section-head">
-          <p class="eyebrow">Experience</p>
-          <h2 id="exp-title">Where I have worked</h2>
-          <p>I am a full-stack engineer with 3 years building business systems in Java and Angular, currently on
-            a public-sector health product. I am looking for a remote team that ships production software and
-            takes specs, code review and tests seriously.</p>
+          <p class="eyebrow" data-i18n="exp.eyebrow">Experience</p>
+          <h2 id="exp-title" data-i18n="exp.title">Where I have worked</h2>
+          <p data-i18n="exp.lead">I am a full-stack engineer with 3 years building business systems in Java and Angular, currently
+            on a public-sector health product. I write my code by hand and like to understand a system all the way
+            down: the SQL, the JVM, the API contract and the screen the user sees. I am looking for a remote team
+            that ships production software and takes code review and tests seriously.</p>
         </header>
 
         <ol class="jobs" role="list">
           <li class="job">
             <div class="job-meta">
-              <p class="mono">May 2026 – Present</p>
-              <p class="muted">Pato Branco, Brazil</p>
+              <p class="mono" data-i18n="exp.j1.dates">May 2026 – Present</p>
+              <p class="muted" data-i18n="exp.location">Pato Branco, Brazil</p>
             </div>
             <div class="job-body">
-              <h3>Full-Stack Developer <span class="job-org">· IDS Software e Assessoria</span></h3>
-              <p class="job-summary">Health module of a public-sector management suite for municipalities.</p>
+              <h3 data-i18n="exp.j1.title">Full-Stack Developer <span class="job-org">· IDS Software e Assessoria</span></h3>
+              <p class="job-summary" data-i18n="exp.j1.summary">Health module of a public-sector management suite for municipalities.</p>
               <ul>
                 <!-- TODO(bernardo): metric, e.g. how many municipalities or health units use the module -->
-                <li>Build features for the health module, with REST APIs in Java and Quarkus and screens in Angular and PrimeNG.</li>
+                <li data-i18n="exp.j1.b1">Build features for the health module, with REST APIs in Java and Quarkus and screens in Angular and PrimeNG.</li>
                 <!-- TODO(bernardo): metric, e.g. issues closed per sprint or a lead-time improvement -->
-                <li>Fix production defects and evolve existing features every sprint, across API, database and UI.</li>
-                <li>Run services in Docker and model and query data in PostgreSQL.</li>
+                <li data-i18n="exp.j1.b2">Fix production defects and evolve existing features every sprint, across API, database and UI.</li>
+                <li data-i18n="exp.j1.b3">Run services in Docker and model and query data in PostgreSQL.</li>
               </ul>
             </div>
           </li>
           <li class="job">
             <div class="job-meta">
-              <p class="mono">May 2024 – May 2026</p>
-              <p class="muted">Pato Branco, Brazil</p>
+              <p class="mono" data-i18n="exp.j2.dates">May 2024 – May 2026</p>
+              <p class="muted" data-i18n="exp.location">Pato Branco, Brazil</p>
             </div>
             <div class="job-body">
-              <h3>Systems Developer <span class="job-org">· Supera Sistemas</span></h3>
-              <p class="job-summary">Full-stack Java on CRM and entity-management systems.</p>
+              <h3 data-i18n="exp.j2.title">Systems Developer <span class="job-org">· Supera Sistemas</span></h3>
+              <p class="job-summary" data-i18n="exp.j2.summary">Full-stack Java on CRM and entity-management systems.</p>
               <ul>
                 <!-- TODO(bernardo): metric, e.g. number of client organizations or modules you owned -->
-                <li>Built and maintained CRM and entity-management systems end to end, from requirements and analysis to delivery and support.</li>
+                <li data-i18n="exp.j2.b1">Built and maintained CRM and entity-management systems end to end, from requirements and analysis to delivery and support.</li>
                 <!-- TODO(bernardo): metric, e.g. releases per month you shipped -->
-                <li>Owned release management and versioning for the team.</li>
-                <li>Integrated external APIs (Google, WhatsApp) and worked across PostgreSQL, SQL Server, MongoDB and Firestore.</li>
+                <li data-i18n="exp.j2.b2">Owned release management and versioning for the team.</li>
+                <li data-i18n="exp.j2.b3">Integrated external APIs (Google, WhatsApp) and worked across PostgreSQL, SQL Server, MongoDB and Firestore.</li>
                 <!-- TODO(bernardo): metric, e.g. bugs fixed or a performance gain from a refactor -->
-                <li>Refactored screens in Angular and PrimeFaces and fixed production bugs.</li>
+                <li data-i18n="exp.j2.b4">Refactored screens in Angular and PrimeFaces and fixed production bugs.</li>
               </ul>
             </div>
           </li>
@@ -516,16 +421,33 @@
 
         <div class="facts">
           <div class="fact card">
-            <h3>Information Systems</h3>
-            <p>UNIMATER · 2024 – 2028 (expected)</p>
+            <p class="mono fact-kind" data-i18n="exp.edu">Education</p>
+            <h3 data-i18n="exp.f1.title">Information Systems</h3>
+            <p data-i18n="exp.f1.text">UNIMATER · 2024 – 2028 (expected)</p>
           </div>
           <div class="fact card">
-            <h3>Technical course, Systems Analysis</h3>
+            <p class="mono fact-kind" data-i18n="exp.edu">Education</p>
+            <h3 data-i18n="exp.f2.title">Technical course, Systems Analysis</h3>
             <p>SENAI · 2022 – 2023</p>
           </div>
-          <div class="fact card">
-            <h3>Languages</h3>
-            <p>English (fluent) · Portuguese (native)</p>
+          <div class="fact card langs">
+            <h3 data-i18n="exp.langs">Languages</h3>
+            <div class="lang">
+              <div class="lang-head">
+                <span class="lang-name" data-i18n="lang.pt.name">Portuguese</span>
+                <span class="lang-level mono" data-i18n="lang.pt.level">Native · C2</span>
+              </div>
+              <span class="lang-bar" data-level="6" aria-hidden="true"><i></i></span>
+            </div>
+            <div class="lang">
+              <div class="lang-head">
+                <span class="lang-name" data-i18n="lang.en.name">English</span>
+                <span class="lang-level mono" data-i18n="lang.en.level">Advanced · C1</span>
+              </div>
+              <span class="lang-bar" data-level="5" aria-hidden="true"><i></i></span>
+              <p class="lang-note" data-i18n="lang.en.note">5 years of study at PBF</p>
+            </div>
+            <div class="lang-scale mono" aria-hidden="true"><span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span></div>
           </div>
         </div>
       </div>
@@ -535,80 +457,127 @@
     <section class="section" id="skills" aria-labelledby="skills-title">
       <div class="shell">
         <header class="section-head">
-          <p class="eyebrow">Skills</p>
-          <h2 id="skills-title">What I work with</h2>
+          <p class="eyebrow" data-i18n="skills.eyebrow">Skills</p>
+          <h2 id="skills-title" data-i18n="skills.title">Technologies I work with</h2>
+          <p><span class="chip chip-daily chip-legend" aria-hidden="true">Java</span> <span data-i18n="skills.legend">Highlighted: what I use every day at work. The rest I have used in real projects and know my way around.</span></p>
         </header>
 
         <div class="skills">
           <div class="skill-group card">
-            <h3>Daily, in production</h3>
+            <h3 data-i18n="skills.backend">Back end</h3>
             <ul class="chips" role="list">
-              <li class="chip">Java</li><li class="chip">Quarkus</li><li class="chip">Spring Boot</li>
-              <li class="chip">Angular</li><li class="chip">TypeScript</li><li class="chip">PrimeNG</li>
-              <li class="chip">PostgreSQL</li><li class="chip">Docker</li><li class="chip">Git</li>
-            </ul>
-          </div>
-          <div class="skill-group card skill-ai">
-            <h3>AI workflow</h3>
-            <ul class="chips" role="list">
-              <li class="chip">Claude Code</li><li class="chip">Spec-driven development</li>
-              <li class="chip">Custom skills and agents</li><li class="chip">AI code review</li>
-              <li class="chip">AI-generated tests</li>
+              <li class="chip chip-daily">Java<span class="sr-only" data-i18n="skills.daily">, daily</span></li>
+              <li class="chip chip-daily">Quarkus<span class="sr-only" data-i18n="skills.daily">, daily</span></li>
+              <li class="chip chip-daily" data-i18n="skills.rest">REST APIs<span class="sr-only">, daily</span></li>
+              <li class="chip">Spring Boot</li>
+              <li class="chip">Hibernate / Panache</li>
+              <li class="chip" data-i18n="skills.micro">Microservices</li>
+              <li class="chip">JSF / PrimeFaces</li>
+              <li class="chip">Node.js</li>
             </ul>
           </div>
           <div class="skill-group card">
-            <h3>Working knowledge</h3>
+            <h3 data-i18n="skills.frontend">Front end</h3>
             <ul class="chips" role="list">
-              <li class="chip">AWS Lambda</li><li class="chip">S3</li><li class="chip">CloudFront</li>
-              <li class="chip">Flyway</li><li class="chip">RabbitMQ</li><li class="chip">Redis</li>
-              <li class="chip">SQL Server</li><li class="chip">MongoDB</li>
+              <li class="chip chip-daily">Angular<span class="sr-only" data-i18n="skills.daily">, daily</span></li>
+              <li class="chip chip-daily">TypeScript<span class="sr-only" data-i18n="skills.daily">, daily</span></li>
+              <li class="chip chip-daily">PrimeNG<span class="sr-only" data-i18n="skills.daily">, daily</span></li>
+              <li class="chip">JavaScript</li>
+              <li class="chip">HTML &amp; CSS</li>
+              <li class="chip">PrimeFlex</li>
+              <li class="chip">Tailwind CSS</li>
+            </ul>
+          </div>
+          <div class="skill-group card">
+            <h3 data-i18n="skills.data">Data</h3>
+            <ul class="chips" role="list">
+              <li class="chip chip-daily">PostgreSQL<span class="sr-only" data-i18n="skills.daily">, daily</span></li>
+              <li class="chip">SQL Server</li>
+              <li class="chip">MongoDB</li>
+              <li class="chip">Firestore</li>
+              <li class="chip">Redis</li>
+              <li class="chip">Flyway</li>
+              <li class="chip">Supabase</li>
+            </ul>
+          </div>
+          <div class="skill-group card">
+            <h3 data-i18n="skills.messaging">Messaging and integration</h3>
+            <ul class="chips" role="list">
+              <li class="chip">RabbitMQ</li>
+              <li class="chip" data-i18n="skills.async">Async messaging</li>
+              <li class="chip">OpenAPI</li>
+              <li class="chip" data-i18n="skills.extapis">External APIs (Google, WhatsApp)</li>
+            </ul>
+          </div>
+          <div class="skill-group card">
+            <h3 data-i18n="skills.devops">DevOps and cloud</h3>
+            <ul class="chips" role="list">
+              <li class="chip chip-daily">Docker<span class="sr-only" data-i18n="skills.daily">, daily</span></li>
+              <li class="chip chip-daily">Git<span class="sr-only" data-i18n="skills.daily">, daily</span></li>
+              <li class="chip">Portainer</li>
+              <li class="chip">Jenkins</li>
+              <li class="chip">GitHub</li>
+              <li class="chip">Bitbucket</li>
+              <li class="chip">AWS Lambda</li>
+              <li class="chip">API Gateway</li>
+              <li class="chip">S3</li>
+              <li class="chip">CloudFront</li>
+            </ul>
+          </div>
+          <div class="skill-group card">
+            <h3 data-i18n="skills.obs">Observability and JVM</h3>
+            <ul class="chips" role="list">
+              <li class="chip">Grafana</li>
+              <li class="chip">Prometheus</li>
+              <li class="chip">jstack (thread dumps)</li>
+            </ul>
+          </div>
+          <div class="skill-group card skill-wide">
+            <h3 data-i18n="skills.practices">How I work</h3>
+            <ul class="chips" role="list">
+              <li class="chip">Scrum</li>
+              <li class="chip">Kanban</li>
+              <li class="chip">Code review</li>
+              <li class="chip" data-i18n="skills.unit">Unit tests</li>
+              <li class="chip" data-i18n="skills.sdd">Spec-driven development with AI (Claude Code)</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- GITHUB -->
+    <!-- GITHUB: live data from the public API -->
     <section class="section" id="github" aria-labelledby="gh-title">
       <div class="shell">
         <header class="section-head">
-          <p class="eyebrow">Open source</p>
-          <h2 id="gh-title">On GitHub</h2>
-          <p>Selected repositories. Language, stars and last update come live from the GitHub API when it is
-            reachable.</p>
+          <p class="eyebrow" data-i18n="gh.eyebrow">Live activity</p>
+          <h2 id="gh-title" data-i18n="gh.title">On GitHub</h2>
+          <p data-i18n="gh.lead">Pulled live from the public GitHub API, so it stays current without me touching the code.</p>
         </header>
 
-        <ul class="repos" id="repos" role="list">
-          <li class="repo card" data-repo="zela">
-            <a href="https://github.com/BernardoPatriarca/zela" target="_blank" rel="noopener">
-              <span class="repo-name">zela</span>
-              <span class="repo-desc">Financial records and court accountability for legal guardians.</span>
-              <span class="repo-meta mono muted"></span>
-            </a>
-          </li>
-          <li class="repo card" data-repo="meu-portfolio">
-            <a href="https://github.com/BernardoPatriarca/meu-portfolio" target="_blank" rel="noopener">
-              <span class="repo-name">meu-portfolio</span>
-              <span class="repo-desc">This site: HTML, CSS and vanilla JS, no framework and no build step.</span>
-              <span class="repo-meta mono muted"></span>
-            </a>
-          </li>
-          <li class="repo card" data-repo="catalogo-filmes-series">
-            <a href="https://github.com/BernardoPatriarca/catalogo-filmes-series" target="_blank" rel="noopener">
-              <span class="repo-name">catalogo-filmes-series</span>
-              <span class="repo-desc">Movie and series catalog with Quarkus, Angular and PostgreSQL.</span>
-              <span class="repo-meta mono muted"></span>
-            </a>
-          </li>
-          <li class="repo card" data-repo="prime-crm">
-            <a href="https://github.com/BernardoPatriarca/prime-crm" target="_blank" rel="noopener">
-              <span class="repo-name">prime-crm</span>
-              <span class="repo-desc">Configurable CRM with Spring Boot, Angular and PostgreSQL.</span>
-              <span class="repo-meta mono muted"></span>
-            </a>
-          </li>
-        </ul>
-        <p class="repos-more"><a class="link" href="https://github.com/BernardoPatriarca?tab=repositories" target="_blank" rel="noopener">All repositories on GitHub ↗</a></p>
+        <div class="gh" id="gh" data-state="idle">
+          <ul class="gh-stats" role="list">
+            <li class="gh-stat card"><span class="gh-num" data-gh="repos">—</span><span class="gh-label" data-i18n="gh.repos">Public repositories</span></li>
+            <li class="gh-stat card"><span class="gh-num" data-gh="stars">—</span><span class="gh-label" data-i18n="gh.stars">Stars received</span></li>
+            <li class="gh-stat card"><span class="gh-num" data-gh="followers">—</span><span class="gh-label" data-i18n="gh.followers">Followers</span></li>
+            <li class="gh-stat card"><span class="gh-num" data-gh="since">—</span><span class="gh-label" data-i18n="gh.since">On GitHub since</span></li>
+          </ul>
+
+          <div class="gh-cols">
+            <div class="gh-panel card">
+              <h3 data-i18n="gh.langs">Most used languages</h3>
+              <div class="gh-bar" id="ghBar" aria-hidden="true"></div>
+              <ul class="gh-legend" id="ghLegend" role="list"></ul>
+            </div>
+            <div class="gh-panel card">
+              <h3 data-i18n="gh.recent">Recently updated</h3>
+              <ul class="gh-recent" id="ghRecent" role="list"></ul>
+            </div>
+          </div>
+
+          <p class="gh-fallback" id="ghFallback"><span data-i18n="gh.error">Could not load the live data right now.</span>
+            <a class="link" href="https://github.com/BernardoPatriarca" target="_blank" rel="noopener" data-i18n="gh.profile">See the profile on GitHub ↗</a></p>
+        </div>
       </div>
     </section>
 
@@ -616,9 +585,9 @@
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="shell">
         <header class="section-head">
-          <p class="eyebrow">Contact</p>
-          <h2 id="contact-title">Let's talk</h2>
-          <p>Open to remote full-stack roles with Java and Angular. Email is the fastest way to reach me.
+          <p class="eyebrow" data-i18n="contact.eyebrow">Contact</p>
+          <h2 id="contact-title" data-i18n="contact.title">Let's talk</h2>
+          <p data-i18n="contact.lead">Open to remote full-stack roles with Java and Angular. Email is the fastest way to reach me.
             Usually reply within 24h.</p>
         </header>
 
@@ -626,14 +595,14 @@
           <a class="contact-address" href="mailto:bernardopatriarca2026@gmail.com">bernardopatriarca2026<wbr />@gmail.com</a>
           <button class="btn btn-primary" type="button" id="copyEmail">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg>
-            Copy email
+            <span data-i18n="contact.copy">Copy email</span>
           </button>
         </div>
 
         <ul class="contact-links" role="list">
           <li><a class="btn btn-secondary" href="https://www.linkedin.com/in/bernardopatriarca/" target="_blank" rel="noopener">LinkedIn</a></li>
           <li><a class="btn btn-secondary" href="https://github.com/BernardoPatriarca" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a class="btn btn-secondary" href="/resume.pdf" download>Résumé (PDF)</a></li>
+          <li><a class="btn btn-secondary" href="/resume.pdf" download data-i18n="resume.pdf">Resume (PDF)</a></li>
         </ul>
       </div>
     </section>
@@ -645,13 +614,13 @@
         <svg aria-hidden="true"><use href="#logo-a" /></svg>
         © 2026 Bernardo Patriarca
       </span>
-      <span class="footer-built">Built without a framework: HTML, CSS, vanilla JS.
+      <span class="footer-built" data-i18n="footer.built">Built without a framework: HTML, CSS, vanilla JS.
         <a class="link" href="https://github.com/BernardoPatriarca/meu-portfolio" target="_blank" rel="noopener">Source</a></span>
       <span class="footer-links">
-        <a class="icon-btn" href="https://wa.me/5546999716231" target="_blank" rel="noopener" aria-label="WhatsApp (opens in a new tab)">
+        <a class="icon-btn" href="https://wa.me/5546999716231" target="_blank" rel="noopener" aria-label="WhatsApp (opens in a new tab)" data-i18n-attr="aria-label:a11y.whatsapp">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 20.8l1.3-4.6A8.5 8.5 0 1 1 7.9 19.5l-4.7 1.3z" /><path d="M9 9c.3 2.6 2.4 4.8 5 5.2l1-1.2 1.8.9c-.2 1-1 1.6-2 1.6-3.4 0-6.4-3-6.4-6.4 0-1 .6-1.8 1.6-2l.9 1.8z" /></svg>
         </a>
-        <a class="icon-btn" href="#top" aria-label="Back to top">
+        <a class="icon-btn" href="#top" aria-label="Back to top" data-i18n-attr="aria-label:a11y.top">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
         </a>
       </span>
@@ -659,19 +628,20 @@
   </footer>
 
   <!-- command palette: markup here, behavior loaded on first use -->
-  <div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="Command menu" hidden>
+  <div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="Command menu" data-i18n-attr="aria-label:cmdk.label" hidden>
     <div class="cmdk-panel">
       <div class="cmdk-search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2" /></svg>
         <input id="cmdkInput" type="text" spellcheck="false" autocomplete="off" role="combobox"
           aria-expanded="true" aria-controls="cmdkList" aria-autocomplete="list"
-          placeholder="Jump to a section or run an action" aria-label="Search commands" />
+          placeholder="Jump to a section or run an action" aria-label="Search commands"
+          data-i18n-attr="placeholder:cmdk.placeholder;aria-label:cmdk.search" />
       </div>
-      <ul class="cmdk-list" id="cmdkList" role="listbox" aria-label="Commands"></ul>
+      <ul class="cmdk-list" id="cmdkList" role="listbox" aria-label="Commands" data-i18n-attr="aria-label:cmdk.list"></ul>
       <div class="cmdk-foot" aria-hidden="true">
-        <span><kbd>↑</kbd> <kbd>↓</kbd> move</span>
-        <span><kbd>↵</kbd> select</span>
-        <span><kbd>esc</kbd> close</span>
+        <span><kbd>↑</kbd> <kbd>↓</kbd> <span data-i18n="cmdk.move">move</span></span>
+        <span><kbd>↵</kbd> <span data-i18n="cmdk.select">select</span></span>
+        <span><kbd>esc</kbd> <span data-i18n="cmdk.close">close</span></span>
       </div>
     </div>
   </div>
