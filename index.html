@@ -229,6 +229,63 @@
             </div>
           </header>
 
+          <section class="shots" aria-labelledby="zela-shots-title">
+            <div class="shots-head">
+              <h4 id="zela-shots-title" data-i18n="zela.shots">Screens</h4>
+              <p class="mono muted" data-i18n="zela.shotsNote">Live app with demo data</p>
+            </div>
+            <div class="shots-grid">
+            <figure class="shot shot-main">
+              <a href="/assets/img/work/zela-painel-1440.webp" target="_blank" rel="noopener">
+                <picture>
+                  <source type="image/avif" srcset="/assets/img/work/zela-painel-480.avif 480w, /assets/img/work/zela-painel-960.avif 960w, /assets/img/work/zela-painel-1440.avif 1440w" sizes="(min-width: 1180px) 1060px, 92vw" />
+                  <source type="image/webp" srcset="/assets/img/work/zela-painel-480.webp 480w, /assets/img/work/zela-painel-960.webp 960w, /assets/img/work/zela-painel-1440.webp 1440w" sizes="(min-width: 1180px) 1060px, 92vw" />
+                  <img src="/assets/img/work/zela-painel-960.jpg" width="960" height="459" loading="lazy" decoding="async"
+                    alt="Screenshot of the Zela dashboard" data-i18n-attr="alt:zela.shot1.alt" />
+                </picture>
+                <span class="sr-only" data-i18n="zela.shotOpen">(opens full size in a new tab)</span>
+              </a>
+              <figcaption data-i18n="zela.shot1">Dashboard: automatic reconciliation rate, reports delivered on time and periods waiting on the guardian.</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/img/work/zela-lancamentos-1440.webp" target="_blank" rel="noopener">
+                <picture>
+                  <source type="image/avif" srcset="/assets/img/work/zela-lancamentos-480.avif 480w, /assets/img/work/zela-lancamentos-960.avif 960w, /assets/img/work/zela-lancamentos-1440.avif 1440w" sizes="(min-width: 960px) 340px, 92vw" />
+                  <source type="image/webp" srcset="/assets/img/work/zela-lancamentos-480.webp 480w, /assets/img/work/zela-lancamentos-960.webp 960w, /assets/img/work/zela-lancamentos-1440.webp 1440w" sizes="(min-width: 960px) 340px, 92vw" />
+                  <img src="/assets/img/work/zela-lancamentos-960.jpg" width="960" height="459" loading="lazy" decoding="async"
+                    alt="Screenshot of the entries list in Zela" data-i18n-attr="alt:zela.shot2.alt" />
+                </picture>
+                <span class="sr-only" data-i18n="zela.shotOpen">(opens full size in a new tab)</span>
+              </a>
+              <figcaption data-i18n="zela.shot2">Entries per case, with bank account, category, type and reconciliation status.</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/img/work/zela-prestacao-1440.webp" target="_blank" rel="noopener">
+                <picture>
+                  <source type="image/avif" srcset="/assets/img/work/zela-prestacao-480.avif 480w, /assets/img/work/zela-prestacao-960.avif 960w, /assets/img/work/zela-prestacao-1440.avif 1440w" sizes="(min-width: 960px) 340px, 92vw" />
+                  <source type="image/webp" srcset="/assets/img/work/zela-prestacao-480.webp 480w, /assets/img/work/zela-prestacao-960.webp 960w, /assets/img/work/zela-prestacao-1440.webp 1440w" sizes="(min-width: 960px) 340px, 92vw" />
+                  <img src="/assets/img/work/zela-prestacao-960.jpg" width="960" height="459" loading="lazy" decoding="async"
+                    alt="Screenshot of the accountability report dialog in Zela" data-i18n-attr="alt:zela.shot3.alt" />
+                </picture>
+                <span class="sr-only" data-i18n="zela.shotOpen">(opens full size in a new tab)</span>
+              </a>
+              <figcaption data-i18n="zela.shot3">Accountability report workflow: opening balances, issue check and notes for the PDF.</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/img/work/zela-prazos-1440.webp" target="_blank" rel="noopener">
+                <picture>
+                  <source type="image/avif" srcset="/assets/img/work/zela-prazos-480.avif 480w, /assets/img/work/zela-prazos-960.avif 960w, /assets/img/work/zela-prazos-1440.avif 1440w" sizes="(min-width: 960px) 340px, 92vw" />
+                  <source type="image/webp" srcset="/assets/img/work/zela-prazos-480.webp 480w, /assets/img/work/zela-prazos-960.webp 960w, /assets/img/work/zela-prazos-1440.webp 1440w" sizes="(min-width: 960px) 340px, 92vw" />
+                  <img src="/assets/img/work/zela-prazos-960.jpg" width="960" height="459" loading="lazy" decoding="async"
+                    alt="Screenshot of the legal deadlines list in Zela" data-i18n-attr="alt:zela.shot4.alt" />
+                </picture>
+                <span class="sr-only" data-i18n="zela.shotOpen">(opens full size in a new tab)</span>
+              </a>
+              <figcaption data-i18n="zela.shot4">Legal deadlines by case, with overdue, due soon and open status.</figcaption>
+            </figure>
+            </div>
+          </section>
+
           <figure class="arch">
             <!-- wide diagram (≥ 960px) -->
             <svg class="arch-wide" viewBox="0 0 1100 500" role="img" aria-labelledby="arch-title arch-desc">
@@ -484,7 +541,6 @@
             </div>
           </div>
 
-          <!-- TODO(bernardo): add 1–2 Zela screenshots (dashboard, reconciliation) as assets/img/work/zela-{480,960,1440}.{avif,webp} + zela-960.jpg -->
         </article>
 
         <!-- To add a project: copy one <li class="project card"> below, add its images to assets/img/work/
