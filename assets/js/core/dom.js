@@ -1,10 +1,20 @@
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-export const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-export const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+export const root = document.documentElement;
 
-export const clamp01 = v => Math.max(0, Math.min(1, v));
+export const prefersReducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 export const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
-export const root = document.documentElement;
+export function scrollToTarget(selector) {
+    const el = $(selector);
+    if (!el) return;
+    el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    // move focus so keyboard and screen reader users land in the section too
+    const heading = el.matches('h1, h2') ? el : $('h1, h2', el);
+    if (heading) {
+        heading.setAttribute('tabindex', '-1');
+        heading.focus({ preventScroll: true });
+    }
+}

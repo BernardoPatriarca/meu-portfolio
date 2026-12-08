@@ -1,55 +1,29 @@
-import { clamp01 } from './dom.js';
+// A single requestAnimationFrame loop for everything animated. It runs only
+// while at least one task is active and the tab is visible.
 
-const frameTasks = [];
-const scrollTasks = [];
+const tasks = new Set();
+let running = false;
 
-let lastY = -1;
-let maxScroll = 0;
-let smoothVel = 0;
+function loop(time) {
+    if (!tasks.size || document.hidden) {
+        running = false;
+        return;
+    }
+    for (const fn of tasks) fn(time);
+    requestAnimationFrame(loop);
+}
 
-/** roda todo frame */
-export const onFrame = fn => frameTasks.push(fn);
+function wake() {
+    if (running || !tasks.size || document.hidden) return;
+    running = true;
+    requestAnimationFrame(loop);
+}
 
-/** roda só quando o scroll muda: { y, progress, velocity, down } */
-export const onScroll = fn => scrollTasks.push(fn);
+document.addEventListener('visibilitychange', wake);
 
-export const invalidate = () => { lastY = -1; };
-
-/** observa visibilidade e revalida o scroll */
-export const watch = (el, set, rootMargin = '100px') => {
-    if (!el) return;
-    new IntersectionObserver(([e]) => {
-        set(e.isIntersecting);
-        invalidate();
-    }, { rootMargin }).observe(el);
-};
-
-const measure = () => { maxScroll = document.documentElement.scrollHeight - innerHeight; };
-
-export function start() {
-    measure();
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) invalidate(); });
-    new ResizeObserver(measure).observe(document.body);
-
-    requestAnimationFrame(function loop(time) {
-        // aba em segundo plano: nada do que roda aqui e visivel
-        if (document.hidden) return requestAnimationFrame(loop);
-
-        for (const fn of frameTasks) fn(time);
-
-        const y = scrollY;
-        if (y !== lastY) {
-            if (lastY >= 0) smoothVel += ((y - lastY) - smoothVel) * 0.18;
-            const ctx = {
-                y,
-                progress: maxScroll > 0 ? clamp01(y / maxScroll) : 0,
-                velocity: Math.max(-40, Math.min(40, smoothVel)),
-                down: y > lastY
-            };
-            for (const fn of scrollTasks) fn(ctx);
-            lastY = y;
-        }
-
-        requestAnimationFrame(loop);
-    });
+/** Adds a per-frame task. Returns a function that removes it. */
+export function onFrame(fn) {
+    tasks.add(fn);
+    wake();
+    return () => tasks.delete(fn);
 }

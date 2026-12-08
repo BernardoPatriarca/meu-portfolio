@@ -1,65 +1,45 @@
-import { start } from './core/raf.js';
-import { bindAnchors } from './core/smooth-scroll.js';
-
-import { initPreloader } from './components/preloader.js';
-import { initIntroGl } from './components/intro-gl.js';
+import { $, prefersReducedMotion } from './core/dom.js';
 import { initTheme } from './components/theme.js';
 import { initNav } from './components/nav.js';
-import { initMenu, closeMenu } from './components/menu.js';
-import { initCursor } from './components/cursor.js';
-import { initProgress } from './components/progress.js';
-import { initBackToTop } from './components/back-to-top.js';
-import { initClock } from './components/clock.js';
-import { initGitHub } from './components/github.js';
-import { initTerminal } from './components/terminal/index.js';
-import { initCommandPalette } from './components/command-palette.js';
+import { initCopyEmail } from './components/toast.js';
 
-import { initReveal } from './effects/reveal.js';
-import { initGhostType } from './effects/ghost-type.js';
-import { initCounters } from './effects/counters.js';
-import { initLangBars } from './effects/lang-bars.js';
-import { initScramble } from './effects/scramble.js';
-import { initMagnetic } from './effects/magnetic.js';
-import { initSpotlight } from './effects/spotlight.js';
-import { initMarquee } from './effects/marquee.js';
-import { initParallax } from './effects/parallax.js';
-import { initTimeline } from './effects/timeline.js';
-import { initManifesto } from './effects/manifesto.js';
-import { initProcess } from './effects/process.js';
-import { initWorkFloat } from './effects/work-float.js';
-import { initCorridor } from './components/work-corridor.js';
-import { initProcess3D } from './components/process-3d.js';
+// Above the fold: theme, nav, copy email. Everything else loads on demand.
 
 initTheme();
-initPreloader();
-initIntroGl();
-
-bindAnchors(closeMenu);
 initNav();
-initMenu();
-initProgress();
-initBackToTop();
-initClock();
-initGitHub();
-initTerminal();
-initCommandPalette();
+initCopyEmail();
 
-const cursorPos = initCursor();
-initWorkFloat(cursorPos);
-initCorridor();
+// Command menu: shortcut label per platform, module loaded on first use
+const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+const key = $('#cmdkKey');
+if (key) key.textContent = isMac ? '⌘K' : 'Ctrl K';
 
-initGhostType();
-initReveal();
-initCounters();
-initLangBars();
-initScramble();
-initMagnetic();
-initSpotlight();
-initMarquee();
-initParallax();
-initTimeline();
-initManifesto();
-initProcess();
-initProcess3D();
+const palette = () => import('./components/command-palette.js');
+$('#cmdkBtn')?.addEventListener('click', () => palette().then(m => m.openPalette()));
+document.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        palette().then(m => m.togglePalette());
+    }
+});
 
-start();
+// GitHub data: fetched only when the section gets close to the viewport
+const gh = $('#github');
+if (gh) {
+    new IntersectionObserver((entries, obs) => {
+        if (!entries[0].isIntersecting) return;
+        obs.disconnect();
+        import('./components/github.js').then(m => m.loadGitHub());
+    }, { rootMargin: '400px' }).observe(gh);
+}
+
+// Aurora WebGL background: desktop only, never with reduced motion or Save-Data
+const wantsAurora = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 960px)').matches
+    && !prefersReducedMotion()
+    && !navigator.connection?.saveData;
+
+if (wantsAurora) {
+    const load = () => import('./components/aurora-gl.js').then(m => m.initAurora());
+    if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 2500 });
+    else setTimeout(load, 1200);
+}

@@ -1,26 +1,48 @@
 import { $, $$ } from '../core/dom.js';
-import { onScroll } from '../core/raf.js';
+import { t } from '../core/strings.js';
+
+// Mobile disclosure menu + highlighting the section in view.
+
+function initMenu() {
+    const btn = $('#menuBtn');
+    const panel = $('#mobileNav');
+    if (!btn || !panel) return;
+
+    const set = open => {
+        btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-label', open ? t.menuClose : t.menuOpen);
+        panel.hidden = !open;
+    };
+    set(false);
+
+    btn.addEventListener('click', () => set(panel.hidden));
+    panel.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && !panel.hidden) {
+            set(false);
+            btn.focus();
+        }
+    });
+    matchMedia('(min-width: 1100px)').addEventListener('change', e => { if (e.matches) set(false); });
+}
+
+function initCurrentSection() {
+    const links = $$('.site-nav a[href^="#"]');
+    const byId = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+    const sections = [...byId.keys()].map(id => document.getElementById(id)).filter(Boolean);
+    if (!sections.length) return;
+
+    const io = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            links.forEach(a => a.removeAttribute('aria-current'));
+            byId.get(entry.target.id)?.setAttribute('aria-current', 'true');
+        }
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(s => io.observe(s));
+}
 
 export function initNav() {
-    const nav = $('#nav');
-    const dots = $('#dots');
-    const navLinks = $$('.nav-links a');
-    const dotLinks = $$('.dots a');
-
-    const setActive = id => {
-        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
-        dotLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
-    };
-
-    const obs = new IntersectionObserver(entries => {
-        entries.forEach(e => e.isIntersecting && setActive(e.target.id));
-    }, { threshold: 0.35 });
-
-    $$('main section[id]').forEach(s => obs.observe(s));
-
-    onScroll(({ y, down }) => {
-        nav.classList.toggle('stuck', y > 40);
-        nav.classList.toggle('hide', y > 500 && down && !document.body.classList.contains('menu-open'));
-        dots?.classList.toggle('show', y > 600);
-    });
+    initMenu();
+    initCurrentSection();
 }
