@@ -1,38 +1,64 @@
 <div align="center">
 
-# Portfólio — Bernardo Patriarca
+<img src="assets/brand/bp-icone.svg" width="64" height="64" alt="" />
 
-**Site pessoal de um desenvolvedor full stack.** Sem framework e sem build: HTML, CSS modular e JavaScript em ES Modules, com WebGL puro na abertura.
+# Bernardo Patriarca · Portfolio
 
-[**Ver ao vivo →**](https://bernardopatriarca.netlify.app)
+**Personal site of a full-stack engineer (Java, Angular).** No framework and no build step: HTML, CSS and vanilla JS modules. What is in this repo is exactly what ships.
 
-<img alt="HTML5" src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white">
-<img alt="CSS3" src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white">
-<img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black">
-<img alt="WebGL2" src="https://img.shields.io/badge/WebGL2-GLSL-7A4DFF?style=flat-square">
-<img alt="Sem build" src="https://img.shields.io/badge/build-nenhum-7A4DFF?style=flat-square">
+[**bernardopatriarca.netlify.app →**](https://bernardopatriarca.netlify.app)
 
 </div>
 
 ---
 
-## O que tem aqui
+## Who it is for
 
-| | |
-| --- | --- |
-| **Abertura em WebGL2** | Um vórtice abre do centro até as bordas e revela a marca com glitch e franjas magenta/ciano. Shader escrito à mão, sem biblioteca. |
-| **Corredor 3D dos projetos** | Uma sala ladrilhada em perspectiva onde as telas reais dos projetos flutuam em profundidades diferentes. A rolagem é o trilho da câmera. |
-| **"A máquina"** | A estrutura 3D atrás do processo ganha uma camada por etapa: nuvem de pontos → núcleo → gaiola → anel em órbita. |
-| **Tema claro e escuro** | Alternância com transição suave, preferência salva no `localStorage`. Toda a paleta sai de custom properties — inclusive a dos shaders. |
-| **Paleta de comandos (⌘K)** | Busca de seções e ações sem tirar a mão do teclado. |
-| **Terminal interativo** | Um terminal de verdade no navegador: `about`, `skills`, `projects`, `neofetch`, `matrix`, `goto <seção>`, `open <projeto>` — 25 comandos, com histórico e autocomplete no Tab. |
-| **GitHub ao vivo** | Repositórios, linguagens e atividade puxados da API pública do GitHub em tempo real — nada chumbado no HTML. |
-| **Movimento com propósito** | Scroll suave, parallax, reveal na entrada, letras-fantasma, cursor customizado e marquee — tudo desligado sob `prefers-reduced-motion`. |
-| **Responsivo de verdade** | Layout repensado em cada breakpoint, não só encolhido. Nenhuma rolagem lateral a 375px. |
+A recruiter or hiring manager for a remote, international role who has 30 to 90 seconds. The first screen answers who, what and how to reach me. Everything after it is evidence: how I work (spec-driven development with AI agents), one real case study, experience and skills.
 
-## Rodando local
+## Structure
 
-Precisa de um servidor HTTP — ES Modules não carregam via `file://`.
+```
+index.html              all content (the only page)
+netlify.toml            security and cache headers
+robots.txt · sitemap.xml · site.webmanifest
+assets/
+├── brand/              logo A (favicon, icon, PNG icons, Open Graph image)
+├── fonts/              Inter 400/600, JetBrains Mono 400/700 (latin WOFF2)
+├── img/                portrait + project screenshots (AVIF/WebP/JPG, 3 widths)
+├── css/
+│   ├── base/tokens.css Aurora primitives + semantic tokens per theme
+│   ├── base/base.css   fonts, reset, type, layout, focus
+│   ├── components.css  header, buttons, chips, cards, command menu, toast, footer
+│   └── sections.css    hero, how I build, work, experience, skills, GitHub, contact
+└── js/
+    ├── main.js         boots the page; everything below the fold is lazy
+    ├── core/           config (data), strings (UI copy), dom helpers, rAF loop
+    └── components/     theme, nav, toast, command menu, GitHub, aurora shader
+```
+
+Page order: hero → How I build → Work (Zela case study, study projects) → Experience → Skills → GitHub → Contact.
+
+## Identity
+
+Logo A, the "b+p ligature": the b rises, the p descends, and they share one bowl. The green square is the core, the only accent point of the brand. Palette **Aurora**: ink `#05041A` as the dark base, mist `#F7F8FF` as the light one, **aurora** `#2EE6A8` (`#0B7F5C` on light backgrounds) as the accent, and violet `#7C6CFF` for support only (glows, gradients). Type is JetBrains Mono Bold for headings and code, Inter for text.
+
+Components never use the palette directly. They use the semantic tokens (`--bg`, `--surface`, `--text`, `--muted`, `--accent`, `--accent-text`, `--accent-surface`, `--line`), which `tokens.css` remaps for each theme. Every text/background pair meets WCAG AA in both themes.
+
+## Decisions
+
+- **No build step, on purpose.** CSS is 4 files linked in parallel, not chained `@import`s. JS is native ES modules: theme, nav and copy-email load with the page; the command menu, the GitHub data and the WebGL background load only when needed. The cost is no minification and no content hashes, so CSS and JS revalidate on each visit (ETag) while fonts and brand files cache for a year.
+- **One WebGL element, written by hand.** A slow aurora field behind the hero, about 100 lines with no library. It loads only on desktop with a fine pointer, after the page is idle, never with `prefers-reduced-motion` or Save-Data. It renders at half resolution and pauses offscreen and in background tabs. A CSS gradient is the fallback.
+- **Content works without JS.** The GitHub cards are static HTML; the API only adds language, stars and last update (cached in `sessionStorage`). If the API fails or hits its rate limit, nothing breaks.
+- **Restraint over effects.** No preloader, intro, custom cursor, scroll-jacking or marquees. Motion is limited to hover transitions and the hero background.
+- **Ready for a second language.** Page copy lives in `index.html`. Strings created by JS live in `assets/js/core/strings.js`, so a Portuguese version means a translated page plus a `pt` object.
+
+## Accessibility and performance
+
+- One visible `h1`, ordered headings, landmarks, skip link, visible focus ring, 44px targets, theme toggle with `aria-pressed` that follows the OS on first visit, and a keyboard-driven command menu (⌘K / Ctrl K) with focus restore.
+- Lighthouse mobile, local server with gzip: Performance 99, Accessibility 100, Best Practices 100, SEO 100. LCP 1.8 s, CLS 0, 19 requests, ~127 KB on first load. axe-core reports no violations in either theme at 375px or 1440px.
+
+## Running locally
 
 ```bash
 git clone https://github.com/BernardoPatriarca/meu-portfolio.git
@@ -40,71 +66,15 @@ cd meu-portfolio
 python3 -m http.server 4173
 ```
 
-Abra <http://localhost:4173>. Não tem `npm install`, não tem passo de build: o que está no repositório é exatamente o que vai pro ar.
+Open <http://localhost:4173>. ES modules do not load from `file://`.
 
-## Estrutura
+## Editing
 
-```
-index.html                 marcação de todas as seções
-assets/
-├── img/                   foto do hero e telas dos projetos
-├── css/
-│   ├── main.css           importa todo o resto, nesta ordem
-│   ├── base/              tokens, reset, tipografia, layout
-│   ├── components/        nav, menu, botão, cursor, terminal, ⌘K, marquee...
-│   ├── sections/          abertura, hero, sobre, processo, corredor, contato...
-│   └── utils/             reveal, letras-fantasma, responsivo, reduced-motion
-└── js/
-    ├── main.js            inicializa tudo
-    ├── core/              dom, config, loop de rAF, smooth scroll
-    ├── components/        preloader, abertura WebGL, corredor 3D, "a máquina", ⌘K...
-    └── effects/           parallax, reveal, letras-fantasma, marquee, processo...
-```
+| What | Where |
+| --- | --- |
+| Email, socials, featured repos, command menu sections | `assets/js/core/config.js` |
+| Text created by JS (toasts, command menu) | `assets/js/core/strings.js` |
+| Colors, radii, fonts | `assets/css/base/tokens.css` |
+| The inline theme script in `<head>` | if you change it, update its `sha256` in the CSP in `netlify.toml` |
 
-Um arquivo por responsabilidade, tanto no CSS quanto no JS. Nada de `style.css` de 3000 linhas.
-
-## Decisões de arquitetura
-
-**Um loop de animação só.** Todo efeito de scroll passa por `core/raf.js`. Os módulos registram callbacks com `onScroll` (roda quando o scroll muda) ou `onFrame` (roda todo frame), em vez de criar seus próprios `requestAnimationFrame` — um `rAF` por página, não um por efeito. O loop também dorme com a aba em segundo plano.
-
-**Conteúdo em um lugar.** O que muda com frequência — e-mail, redes, projetos, usuário do GitHub — fica em `core/config.js`. As telas dos projetos ficam no HTML de cada linha, e tanto o preview flutuante quanto os painéis do corredor leem de lá: um caminho de imagem, um lugar.
-
-**Tema por token.** Tudo vem de custom properties em `base/tokens.css`. `--accent` é para detalhe gráfico; `--accent-surface` é para bloco com texto por cima. Nenhum componente escreve cor literal — nem os shaders, que leem as mesmas variáveis em tempo de execução.
-
-**Movimento é opcional.** `utils/reduced-motion.css` e a flag `reduced` em `core/dom.js` desligam animação, parallax e as cenas 3D para quem pediu menos movimento no sistema.
-
-## Efeitos em WebGL
-
-**Abertura (`components/intro-gl.js`).** WebGL2 puro, sem biblioteca: um shader de fragmento em tela cheia. A sequência é um vórtice que nasce no centro e abre até as bordas — crista e marolas entortando o espaço, como pedra na água — e só depois a marca se revela por dissolução, com glitch e franjas em magenta/ciano. A marca é a constante `WORDS` (uma entrada por linha; o corpo se ajusta sozinho); o `<h1>` do HTML continua com o nome completo, para leitores de tela e SEO.
-
-**Corredor dos projetos (`components/work-corridor.js`).** Chão, teto e duas paredes ladrilhadas, com as telas reais dos projetos nos painéis e as letras do nome fantasmeadas nas paredes. A seção tem 360svh e o palco fica preso com `position: sticky`: **a rolagem é o trilho da câmera**. A velocidade do scroll inclina a câmera e abre a lente. O projeto marcado com `data-feature` no HTML fecha o corredor — painel maior, de frente, com selo e halo atrás.
-
-**"A máquina" (`components/process-3d.js`).** A estrutura atrás das etapas do processo ganha uma camada por etapa: nuvem de pontos (descoberta) → núcleo (planejamento) → gaiola geodésica (desenvolvimento) → anel em órbita com marcos (entrega) → acende inteira.
-
-**Tema claro.** O shader da abertura não apaga os efeitos no claro: a função `lay()` troca de modo. No escuro soma luz; no claro deposita tinta colorida sobre o papel. É isso que mantém o roxo e o azul em vez de virar preto no branco.
-
-## Degradação
-
-Nenhum efeito é necessário para ler o site:
-
-| situação | abertura | corredor |
-| --- | --- | --- |
-| sem WebGL2 | `<h1>` visível + grid em CSS | faixa de cards |
-| CDN do Three.js fora | — | faixa de cards (a seção nunca fica alta à toa) |
-| `prefers-reduced-motion` | um quadro parado | faixa de cards, sem transição |
-| toque / celular | animação normal, canvas menor | faixa de cards; Three.js nem é baixado |
-
-O estado base do corredor **é** a faixa de cards: o trilho de 360svh só entra quando o 3D vai mesmo rodar, decidido de forma síncrona antes da primeira pintura — assim uma falha de rede nunca deixa 3000px de rolagem vazia.
-
-O canvas da abertura limita o `devicePixelRatio` (2 no desktop, 1.5 no toque) e tem teto de pixels (2,3 MP / 1,2 MP). O corredor e "a máquina" limitam o pixel ratio em 2 e só desenham enquanto estão em tela.
-
-## Notas
-
-- O CSS usa `@import`, que carrega em cascata. Em produção com muita latência, vale concatenar os arquivos em um só.
-- `assets/js/components/terminal/commands.js` concentra os comandos do terminal — basta adicionar uma chave ao objeto para criar um novo.
-- Cuidado com `clip-path` e `mask-image` em elemento observado por `IntersectionObserver`: recortar o elemento zera a área medida, o callback não dispara e o conteúdo some. Nas duas vezes que isso aconteceu aqui — barra de idioma e linha de projeto — a saída foi mover o recorte para um pseudo-elemento.
-- Única dependência externa: Lenis (scroll suave) e Three.js, ambos via CDN com versão fixa. Three.js é baixado sob demanda e só no desktop.
-
-## Contato
-
-[Site](https://bernardopatriarca.netlify.app) · [LinkedIn](https://www.linkedin.com/in/bernardopatriarca/) · [GitHub](https://github.com/BernardoPatriarca) · [E-mail](mailto:bernardopatriarca2026@gmail.com)
+Open items are marked `TODO(bernardo)` in `index.html`.
