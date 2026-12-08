@@ -85,7 +85,7 @@
     display: grid;
 }
 
-.mobile-nav a {
+.mobile-nav li a {
     display: flex;
     align-items: center;
     min-height: 52px;

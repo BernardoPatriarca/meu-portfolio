@@ -78,7 +78,7 @@
     margin-top: 14px;
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: clamp(1.05rem, .95rem + .5vw, 1.3rem);
+    font-size: clamp(1.2rem, 1.05rem + .4vw, 1.3rem);
     color: var(--accent-text);
 }
 
@@ -142,6 +142,10 @@
         grid-row: 1;
         align-self: center;
         margin: 0;
+    }
+
+    .status-note {
+        padding-left: 0;
     }
 
 
@@ -564,6 +568,14 @@
     gap: 16px;
 }
 
+.repo {
+    transition: border-color .2s;
+}
+
+.repo:hover {
+    border-color: var(--accent);
+}
+
 .repo a {
     display: grid;
     gap: 8px;
@@ -571,11 +583,6 @@
     padding: 20px;
     border-radius: inherit;
     text-decoration: none;
-    transition: background-color .2s;
-}
-
-.repo a:hover {
-    background: var(--surface-2);
 }
 
 .repo-name {
@@ -628,10 +635,10 @@
 .contact-address {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: clamp(1rem, .7rem + 1.6vw, 1.75rem);
+    font-size: clamp(1.0625rem, .7rem + 1.6vw, 1.75rem);
     letter-spacing: -.02em;
     text-decoration: none;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
 }
 
 .contact-address:hover {
