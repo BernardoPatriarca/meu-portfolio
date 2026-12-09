@@ -112,7 +112,7 @@ export default {
     'exp.j1.b1': 'Desenvolvo e mantenho microsserviços em Java e Quarkus sobre o framework interno da empresa (F17), com Hibernate/JPA, auditoria com Hibernate Envers e comunicação assíncrona via Kafka e RabbitMQ.',
     'exp.j1.b2': 'Atuo em todos os projetos do módulo de Saúde, incluindo integrações com a RNDS (Rede Nacional de Dados em Saúde), o CADSUS e o sistema municipal de Posturas.',
     'exp.j1.b3': 'Construo APIs REST para os aplicativos móveis da empresa, incluindo notificações push via Firebase Cloud Messaging, além de telas em Angular e PrimeNG e relatórios com Stimulsoft Reports.',
-    'exp.j1.b4': 'Resolvo chamados de clientes em 40 minutos em média (prazo máximo de 2h30) e falhas internas em cerca de 30 minutos, com 90% dos chamados dentro do prazo nos quadros Kanban.',
+    'exp.j1.b4': 'Resolvo chamados de clientes em 1 hora em média (prazo máximo de 2h30) e falhas internas em cerca de 40 minutos, com 90% dos chamados dentro do prazo nos quadros Kanban.',
     'exp.j1.b5': 'Mantenho o tempo gasto com defeitos em cerca de 5% da sprint, contra um limite de 25% da empresa, e entrego 90% das tarefas de sprint dentro da estimativa.',
     'exp.j1.b6': 'Faço code review, documentação técnica, testes unitários e testes de API com Postman; publico e monitoro serviços com Docker, Portainer e Jenkins.',
     'exp.j2.dates': 'Mai 2024 – Mai 2026',
