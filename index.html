@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Bernardo Patriarca · Full-Stack Engineer (Java, Angular)</title>
   <meta name="description"
-    content="Full-stack engineer with 3 years in Java (Quarkus, Spring Boot), Angular, PostgreSQL and Docker, building business systems for the public and private sector. Open to remote roles." />
+    content="Full-stack engineer with 3 years in Java (Quarkus, Spring Boot, Hibernate), Angular, PostgreSQL, Kafka, RabbitMQ and Docker. Now on a public-sector health suite at IDS Software (Volaris Group). Open to remote roles." />
   <link rel="canonical" href="https://bernardopatriarca.netlify.app/" />
 
   <!-- before first paint: theme (saved, else OS) and language (?lang=, saved, else browser).
@@ -25,7 +25,7 @@
   <meta property="og:site_name" content="Bernardo Patriarca" />
   <meta property="og:title" content="Bernardo Patriarca · Full-Stack Engineer (Java, Angular)" />
   <meta property="og:description"
-    content="Full-stack engineer: Java, Quarkus, Spring Boot, Angular, PostgreSQL and Docker. Open to remote roles." />
+    content="Full-stack engineer: Java, Quarkus, Spring Boot, Hibernate, Angular, PostgreSQL, Kafka, RabbitMQ and Docker. Open to remote roles." />
   <meta property="og:url" content="https://bernardopatriarca.netlify.app/" />
   <meta property="og:image" content="https://bernardopatriarca.netlify.app/assets/brand/og-1200x630.png" />
   <meta property="og:image:width" content="1200" />
@@ -38,7 +38,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Bernardo Patriarca · Full-Stack Engineer (Java, Angular)" />
   <meta name="twitter:description"
-    content="Full-stack engineer: Java, Quarkus, Spring Boot, Angular, PostgreSQL and Docker. Open to remote roles." />
+    content="Full-stack engineer: Java, Quarkus, Spring Boot, Hibernate, Angular, PostgreSQL, Kafka, RabbitMQ and Docker. Open to remote roles." />
   <meta name="twitter:image" content="https://bernardopatriarca.netlify.app/assets/brand/og-1200x630.png" />
 
   <script type="application/ld+json">
@@ -53,7 +53,7 @@
       "https://github.com/BernardoPatriarca",
       "https://www.linkedin.com/in/bernardopatriarca/"
     ],
-    "knowsAbout": ["Java", "Quarkus", "Spring Boot", "Hibernate", "Angular", "TypeScript", "PrimeNG", "PostgreSQL", "Docker", "RabbitMQ", "Microservices", "AWS Lambda", "Jenkins", "Grafana", "Prometheus"],
+    "knowsAbout": ["Java", "Quarkus", "Spring Boot", "Hibernate", "Jakarta EE", "Angular", "TypeScript", "PrimeNG", "Flutter", "Dart", "PostgreSQL", "Apache Kafka", "RabbitMQ", "Microservices", "Docker", "Portainer", "Jenkins", "AWS Lambda", "Grafana", "Prometheus", "Elasticsearch"],
     "knowsLanguage": ["en", "pt-BR"],
     "address": {
       "@type": "PostalAddress",
@@ -126,8 +126,7 @@
           </svg>
           <svg viewBox="0 0 24 24" class="ic-moon" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z" /></svg>
         </button>
-        <!-- TODO(bernardo): add resume.pdf to the repo root -->
-        <a class="btn btn-primary btn-sm btn-resume" href="/resume.pdf" download data-i18n="resume.short">Resume</a>
+        <a class="btn btn-primary btn-sm btn-resume" href="/resume.pdf" download="Bernardo-Patriarca-Resume.pdf" data-i18n-attr="href:resume.href;download:resume.file" data-i18n="resume.short">Resume</a>
         <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Menu">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
         </button>
@@ -143,7 +142,7 @@
           <li><a href="#github" data-i18n="nav.github">GitHub</a></li>
           <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
-        <a class="btn btn-primary" href="/resume.pdf" download data-i18n="resume.download">Download resume (PDF)</a>
+        <a class="btn btn-primary" href="/resume.pdf" download="Bernardo-Patriarca-Resume.pdf" data-i18n-attr="href:resume.href;download:resume.file" data-i18n="resume.download">Download resume (PDF)</a>
       </div>
     </nav>
   </header>
@@ -158,15 +157,18 @@
           <p class="status"><span class="status-dot" aria-hidden="true"></span><span data-i18n="hero.status">Open to remote roles · Brazil, UTC−3</span></p>
           <h1 id="hero-title">Bernardo Patriarca</h1>
           <p class="hero-role" data-i18n="hero.role">Full-Stack Engineer · Java &amp; Angular</p>
-          <p class="hero-value" data-i18n="hero.value">I build web systems end to end with Java and Angular: REST APIs in Quarkus and
-            Spring Boot, PostgreSQL data models and Angular + PrimeNG interfaces, shipped in Docker.</p>
+          <p class="hero-value" data-i18n="hero.value">I build Java and Angular systems end to end: Quarkus and Spring Boot
+            microservices with Hibernate, Kafka and RabbitMQ, PostgreSQL data models and Angular + PrimeNG screens,
+            deployed with Docker and Jenkins.</p>
+          <p class="hero-now" data-i18n="hero.now">Now at <strong>IDS Software</strong> (Volaris Group · Constellation Software),
+            on a public-sector health suite used by Brazilian municipalities.</p>
 
           <div class="hero-actions">
             <a class="btn btn-primary" href="#work">
               <span data-i18n="hero.viewWork">View work</span>
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </a>
-            <a class="btn btn-secondary" href="/resume.pdf" download data-i18n="resume.download">Download resume (PDF)</a>
+            <a class="btn btn-secondary" href="/resume.pdf" download="Bernardo-Patriarca-Resume.pdf" data-i18n-attr="href:resume.href;download:resume.file" data-i18n="resume.download">Download resume (PDF)</a>
           </div>
 
           <ul class="hero-links" role="list">
@@ -608,11 +610,32 @@
         <header class="section-head">
           <p class="eyebrow" data-i18n="exp.eyebrow">Experience</p>
           <h2 id="exp-title" data-i18n="exp.title">Where I have worked</h2>
-          <p data-i18n="exp.lead">I am a full-stack engineer with 3 years building business systems in Java and Angular, currently
-            on a public-sector health product. I write my code by hand and like to understand a system all the way
-            down: the SQL, the JVM, the API contract and the screen the user sees. I am looking for a remote team
-            that ships production software and takes code review and tests seriously.</p>
+          <p data-i18n="exp.lead">I am a full-stack engineer with 3 years building business systems in Java and Angular. Today I
+            work at IDS Software, part of Volaris Group (Constellation Software), on the Healthcare module of a
+            public-sector suite used by Brazilian municipalities. I write my code by hand and like to understand a
+            system all the way down: the SQL, the JVM, the messages between services, the API contract and the screen
+            the user sees. I am looking for a remote team that ships production software and takes code review and
+            tests seriously.</p>
         </header>
+
+        <ul class="highlights" role="list" aria-label="Numbers from my current role" data-i18n-attr="aria-label:exp.hl.label">
+          <li class="highlight card">
+            <span class="hl-num">40 min</span>
+            <span class="hl-text" data-i18n="exp.hl1">average to resolve a customer ticket, against a 2.5-hour limit</span>
+          </li>
+          <li class="highlight card">
+            <span class="hl-num">~30 min</span>
+            <span class="hl-text" data-i18n="exp.hl2">to fix an internal incident, with 90% of tickets closed on time</span>
+          </li>
+          <li class="highlight card">
+            <span class="hl-num">~5%</span>
+            <span class="hl-text" data-i18n="exp.hl3">of the sprint spent on defects, against a 25% company limit</span>
+          </li>
+          <li class="highlight card">
+            <span class="hl-num">90%</span>
+            <span class="hl-text" data-i18n="exp.hl4">of sprint tasks delivered within the estimate, many in half the time</span>
+          </li>
+        </ul>
 
         <ol class="jobs" role="list">
           <li class="job">
@@ -621,14 +644,23 @@
               <p class="muted" data-i18n="exp.location">Pato Branco, Brazil</p>
             </div>
             <div class="job-body">
-              <h3 data-i18n="exp.j1.title">Full-Stack Developer <span class="job-org">· IDS Software e Assessoria</span></h3>
-              <p class="job-summary" data-i18n="exp.j1.summary">Health module of a public-sector management suite for municipalities.</p>
+              <h3 data-i18n="exp.j1.title">Full-Stack Developer <span class="job-org">· IDS Software e Assessoria (Volaris Group)</span></h3>
+              <p class="job-summary" data-i18n="exp.j1.summary">Healthcare module of a public-sector management suite used by Brazilian
+                municipalities. IDS is part of Volaris Group, a Constellation Software company.</p>
               <ul>
-                <!-- TODO(bernardo): metric, e.g. how many municipalities or health units use the module -->
-                <li data-i18n="exp.j1.b1">Build features for the health module, with REST APIs in Java and Quarkus and screens in Angular and PrimeNG.</li>
-                <!-- TODO(bernardo): metric, e.g. issues closed per sprint or a lead-time improvement -->
-                <li data-i18n="exp.j1.b2">Fix production defects and evolve existing features every sprint, across API, database and UI.</li>
-                <li data-i18n="exp.j1.b3">Run services in Docker and model and query data in PostgreSQL.</li>
+                <li data-i18n="exp.j1.b1">Build and maintain Java and Quarkus microservices on the company's in-house framework (F17), with
+                  Hibernate/JPA, Hibernate Envers auditing and asynchronous messaging over Kafka and RabbitMQ.</li>
+                <li data-i18n="exp.j1.b2">Work across every project of the Healthcare module, including integrations with Brazil's
+                  national health data network (RNDS), the national patient registry (CADSUS) and a municipal
+                  code-enforcement system.</li>
+                <li data-i18n="exp.j1.b3">Build REST APIs for the company's mobile apps, including push notifications with Firebase Cloud
+                  Messaging, plus Angular and PrimeNG screens and Stimulsoft reports.</li>
+                <li data-i18n="exp.j1.b4">Resolve customer tickets in 40 minutes on average (2.5-hour limit) and internal incidents in
+                  about 30 minutes, with 90% of tickets closed on time across the Kanban boards.</li>
+                <li data-i18n="exp.j1.b5">Keep time spent on defects at about 5% of the sprint, against a 25% company limit, and deliver
+                  90% of sprint tasks within the estimate.</li>
+                <li data-i18n="exp.j1.b6">Do code review, technical documentation, unit tests and API tests with Postman; deploy and
+                  monitor services with Docker, Portainer and Jenkins.</li>
               </ul>
             </div>
           </li>
@@ -638,16 +670,16 @@
               <p class="muted" data-i18n="exp.location">Pato Branco, Brazil</p>
             </div>
             <div class="job-body">
-              <h3 data-i18n="exp.j2.title">Systems Developer <span class="job-org">· Supera Sistemas</span></h3>
-              <p class="job-summary" data-i18n="exp.j2.summary">Full-stack Java on CRM and entity-management systems.</p>
+              <h3 data-i18n="exp.j2.title">Software Developer <span class="job-org">· Supera Sistemas</span></h3>
+              <p class="job-summary" data-i18n="exp.j2.summary">CRM and organization-management systems in Java, JSF/PrimeFaces and Angular.</p>
               <ul>
-                <!-- TODO(bernardo): metric, e.g. number of client organizations or modules you owned -->
-                <li data-i18n="exp.j2.b1">Built and maintained CRM and entity-management systems end to end, from requirements and analysis to delivery and support.</li>
-                <!-- TODO(bernardo): metric, e.g. releases per month you shipped -->
-                <li data-i18n="exp.j2.b2">Owned release management and versioning for the team.</li>
-                <li data-i18n="exp.j2.b3">Integrated external APIs (Google, WhatsApp) and worked across PostgreSQL, SQL Server, MongoDB and Firestore.</li>
-                <!-- TODO(bernardo): metric, e.g. bugs fixed or a performance gain from a refactor -->
-                <li data-i18n="exp.j2.b4">Refactored screens in Angular and PrimeFaces and fixed production bugs.</li>
+                <li data-i18n="exp.j2.b1">Built and maintained CRM and organization-management systems, from requirements to production
+                  support.</li>
+                <li data-i18n="exp.j2.b2">Led, on my own, the upgrade of the system to newer Java and Angular versions.</li>
+                <li data-i18n="exp.j2.b3">Built an offline-first CRM mobile app, with Firestore as local storage and later sync to the API.</li>
+                <li data-i18n="exp.j2.b4">Owned the team's releases and version control, delivering on schedule.</li>
+                <li data-i18n="exp.j2.b5">Integrated Google (Calendar, Maps) and WhatsApp APIs, working with PostgreSQL, SQL Server and
+                  MongoDB.</li>
               </ul>
             </div>
           </li>
@@ -656,13 +688,13 @@
         <div class="facts">
           <div class="fact card">
             <p class="mono fact-kind" data-i18n="exp.edu">Education</p>
-            <h3 data-i18n="exp.f1.title">Information Systems</h3>
-            <p data-i18n="exp.f1.text">UNIMATER · 2024 – 2028 (expected)</p>
+            <h3 data-i18n="exp.f1.title">B.S. in Information Systems</h3>
+            <p data-i18n="exp.f1.text">UNIMATER, Brazil · 2024 – 2028 (expected)</p>
           </div>
           <div class="fact card">
             <p class="mono fact-kind" data-i18n="exp.edu">Education</p>
-            <h3 data-i18n="exp.f2.title">Technical course, Systems Analysis</h3>
-            <p>SENAI · 2022 – 2023</p>
+            <h3 data-i18n="exp.f2.title">Technical degree in Systems Analysis and Development</h3>
+            <p data-i18n="exp.f2.text">SENAI, Brazil · 2022 – 2023</p>
           </div>
           <div class="fact card langs">
             <h3 data-i18n="exp.langs">Languages</h3>
@@ -698,28 +730,55 @@
 
         <div class="skills">
           <div class="skill-group card">
+            <h3 data-i18n="skills.languages">Languages</h3>
+            <ul class="chips" role="list">
+              <li class="chip chip-daily" data-i18n="skills.java">Java (8 to 21)<span class="sr-only">, daily</span></li>
+              <li class="chip chip-daily">TypeScript<span class="sr-only" data-i18n="skills.daily">, daily</span></li>
+              <li class="chip chip-daily">SQL<span class="sr-only" data-i18n="skills.daily">, daily</span></li>
+              <li class="chip">JavaScript</li>
+              <li class="chip">HTML &amp; CSS</li>
+              <li class="chip">YAML</li>
+              <li class="chip">Dart</li>
+            </ul>
+          </div>
+          <div class="skill-group card">
             <h3 data-i18n="skills.backend">Back end</h3>
             <ul class="chips" role="list">
-              <li class="chip chip-daily">Java<span class="sr-only" data-i18n="skills.daily">, daily</span></li>
               <li class="chip chip-daily">Quarkus<span class="sr-only" data-i18n="skills.daily">, daily</span></li>
+              <li class="chip chip-daily">Hibernate / JPA<span class="sr-only" data-i18n="skills.daily">, daily</span></li>
               <li class="chip chip-daily" data-i18n="skills.rest">REST APIs<span class="sr-only">, daily</span></li>
               <li class="chip">Spring Boot</li>
-              <li class="chip">Hibernate / Panache</li>
+              <li class="chip">Jakarta EE</li>
+              <li class="chip">Panache</li>
+              <li class="chip">Hibernate Envers</li>
+              <li class="chip">Bean Validation</li>
+              <li class="chip">OpenAPI / Swagger</li>
+              <li class="chip">JWT</li>
               <li class="chip" data-i18n="skills.micro">Microservices</li>
+              <li class="chip">Maven</li>
               <li class="chip">JSF / PrimeFaces</li>
               <li class="chip">Node.js</li>
             </ul>
           </div>
           <div class="skill-group card">
-            <h3 data-i18n="skills.frontend">Front end</h3>
+            <h3 data-i18n="skills.frontend">Front end and mobile</h3>
             <ul class="chips" role="list">
               <li class="chip chip-daily">Angular<span class="sr-only" data-i18n="skills.daily">, daily</span></li>
-              <li class="chip chip-daily">TypeScript<span class="sr-only" data-i18n="skills.daily">, daily</span></li>
               <li class="chip chip-daily">PrimeNG<span class="sr-only" data-i18n="skills.daily">, daily</span></li>
-              <li class="chip">JavaScript</li>
-              <li class="chip">HTML &amp; CSS</li>
+              <li class="chip" data-i18n="skills.rxjs">RxJS &amp; signals</li>
               <li class="chip">PrimeFlex</li>
               <li class="chip">Tailwind CSS</li>
+              <li class="chip">Flutter</li>
+              <li class="chip">NativeScript (Angular)</li>
+              <li class="chip" data-i18n="skills.responsive">Responsive design</li>
+            </ul>
+          </div>
+          <div class="skill-group card">
+            <h3 data-i18n="skills.messaging">Messaging</h3>
+            <ul class="chips" role="list">
+              <li class="chip">Apache Kafka</li>
+              <li class="chip">RabbitMQ</li>
+              <li class="chip" data-i18n="skills.async">Event-driven microservices</li>
             </ul>
           </div>
           <div class="skill-group card">
@@ -728,19 +787,10 @@
               <li class="chip chip-daily">PostgreSQL<span class="sr-only" data-i18n="skills.daily">, daily</span></li>
               <li class="chip">SQL Server</li>
               <li class="chip">MongoDB</li>
-              <li class="chip">Firestore</li>
               <li class="chip">Redis</li>
+              <li class="chip">Firebase (Firestore, FCM)</li>
               <li class="chip">Flyway</li>
               <li class="chip">Supabase</li>
-            </ul>
-          </div>
-          <div class="skill-group card">
-            <h3 data-i18n="skills.messaging">Messaging and integration</h3>
-            <ul class="chips" role="list">
-              <li class="chip">RabbitMQ</li>
-              <li class="chip" data-i18n="skills.async">Async messaging</li>
-              <li class="chip">OpenAPI</li>
-              <li class="chip" data-i18n="skills.extapis">External APIs (Google, WhatsApp)</li>
             </ul>
           </div>
           <div class="skill-group card">
@@ -748,8 +798,12 @@
             <ul class="chips" role="list">
               <li class="chip chip-daily">Docker<span class="sr-only" data-i18n="skills.daily">, daily</span></li>
               <li class="chip chip-daily">Git<span class="sr-only" data-i18n="skills.daily">, daily</span></li>
-              <li class="chip">Portainer</li>
-              <li class="chip">Jenkins</li>
+              <li class="chip">Portainer (stacks)</li>
+              <li class="chip">Jenkins (CI/CD)</li>
+              <li class="chip">Docker Registry</li>
+              <li class="chip">Nexus</li>
+              <li class="chip">MinIO</li>
+              <li class="chip">GitLab</li>
               <li class="chip">GitHub</li>
               <li class="chip">Bitbucket</li>
               <li class="chip">AWS Lambda</li>
@@ -759,21 +813,37 @@
             </ul>
           </div>
           <div class="skill-group card">
-            <h3 data-i18n="skills.obs">Observability and JVM</h3>
+            <h3 data-i18n="skills.obs">Observability</h3>
             <ul class="chips" role="list">
-              <li class="chip">Grafana</li>
               <li class="chip">Prometheus</li>
-              <li class="chip">jstack (thread dumps)</li>
+              <li class="chip">Grafana</li>
+              <li class="chip">Elasticsearch</li>
+              <li class="chip">Kibana</li>
+              <li class="chip" data-i18n="skills.jstack">Thread dump analysis (jstack)</li>
             </ul>
           </div>
-          <div class="skill-group card skill-wide">
-            <h3 data-i18n="skills.practices">How I work</h3>
+          <div class="skill-group card">
+            <h3 data-i18n="skills.integrations">Integrations</h3>
             <ul class="chips" role="list">
+              <li class="chip" data-i18n="skills.rnds">RNDS (national health data network)</li>
+              <li class="chip" data-i18n="skills.cadsus">CADSUS (patient registry)</li>
+              <li class="chip" data-i18n="skills.mobileapis">APIs for mobile apps</li>
+              <li class="chip" data-i18n="skills.google">Google APIs (Calendar, Maps)</li>
+              <li class="chip">WhatsApp API</li>
+              <li class="chip">Stimulsoft Reports</li>
+            </ul>
+          </div>
+          <div class="skill-group card">
+            <h3 data-i18n="skills.practices">Quality and process</h3>
+            <ul class="chips" role="list">
+              <li class="chip">JUnit</li>
+              <li class="chip">Postman</li>
+              <li class="chip">Code review</li>
+              <li class="chip" data-i18n="skills.docs">Technical documentation (BookStack)</li>
+              <li class="chip">Jira</li>
               <li class="chip">Scrum</li>
               <li class="chip">Kanban</li>
-              <li class="chip">Code review</li>
-              <li class="chip" data-i18n="skills.unit">Unit tests</li>
-              <li class="chip" data-i18n="skills.sdd">Spec-driven development with AI (Claude Code)</li>
+              <li class="chip" data-i18n="skills.sdd">Spec-driven development with AI</li>
             </ul>
           </div>
         </div>
@@ -836,7 +906,7 @@
         <ul class="contact-links" role="list">
           <li><a class="btn btn-secondary" href="https://www.linkedin.com/in/bernardopatriarca/" target="_blank" rel="noopener">LinkedIn</a></li>
           <li><a class="btn btn-secondary" href="https://github.com/BernardoPatriarca" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a class="btn btn-secondary" href="/resume.pdf" download data-i18n="resume.pdf">Resume (PDF)</a></li>
+          <li><a class="btn btn-secondary" href="/resume.pdf" download="Bernardo-Patriarca-Resume.pdf" data-i18n-attr="href:resume.href;download:resume.file" data-i18n="resume.pdf">Resume (PDF)</a></li>
         </ul>
       </div>
     </section>

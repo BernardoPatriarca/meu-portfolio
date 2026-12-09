@@ -2,7 +2,8 @@
 
 export const EMAIL = 'bernardopatriarca2026@gmail.com';
 export const GH_USER = 'BernardoPatriarca';
-export const RESUME_URL = '/resume.pdf';
+// Resume per language: English is the default, Portuguese is the Brazilian CV.
+export const RESUME_URLS = { en: '/resume.pdf', pt: '/curriculo.pdf' };
 
 export const SOCIAL = {
     github: `https://github.com/${GH_USER}`,

@@ -85,6 +85,17 @@
     color: var(--text);
 }
 
+.hero-now {
+    max-width: 600px;
+    margin-top: 12px;
+    color: var(--muted);
+}
+
+.hero-now strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
 .hero-actions {
     display: flex;
     flex-wrap: wrap;
@@ -145,6 +156,7 @@
     .hero h1,
     .hero-role,
     .hero-value,
+    .hero-now,
     .hero-actions,
     .hero-links {
         grid-column: 1 / -1;
@@ -157,6 +169,13 @@
 
     .hero-actions {
         margin-top: 8px;
+    }
+}
+
+@media (max-width: 599px) {
+    /* phones: keep the CTAs in the first screen; the same facts open Experience */
+    .hero-now {
+        display: none;
     }
 }
 
@@ -478,6 +497,39 @@
 }
 
 /* ---------- experience ---------- */
+.highlights {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+}
+
+.highlight {
+    padding: 20px;
+}
+
+.hl-num {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--accent-text);
+}
+
+.hl-text {
+    display: block;
+    margin-top: 8px;
+    font-size: .9375rem;
+    color: var(--muted);
+}
+
+@media (max-width: 959px) {
+    .highlights {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 .jobs {
     display: grid;
     border-top: 1px solid var(--line);
@@ -631,10 +683,6 @@
     font-size: 1rem;
 }
 
-.skill-wide {
-    grid-column: 1 / -1;
-}
-
 /* daily-use tools: accent border plus the brand "core" square, so the
    difference is not carried by color alone */
 .chip-daily {
@@ -659,6 +707,11 @@
 @media (max-width: 959px) {
     .skills {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* odd number of groups: the last one takes the full row */
+    .skill-group:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
     }
 }
 

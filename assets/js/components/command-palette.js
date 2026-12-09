@@ -1,5 +1,5 @@
-import { $, norm, scrollToTarget } from '../core/dom.js';
-import { SOCIAL, SECTIONS, RESUME_URL } from '../core/config.js';
+import { $, norm, scrollToTarget, currentLang } from '../core/dom.js';
+import { SOCIAL, SECTIONS, RESUME_URLS } from '../core/config.js';
 import { t } from '../core/strings.js';
 import { copyEmail } from './toast.js';
 import { toggleTheme } from './theme.js';
@@ -14,7 +14,7 @@ const openLink = url => window.open(url, '_blank', 'noopener');
 const buildActions = () => [
     ...SECTIONS.map(id => ({ label: t.goTo(t.sections[id]), tag: t.tagSection, run: () => scrollToTarget(`#${id}`) })),
     { label: t.copyEmail, tag: t.tagAction, run: copyEmail },
-    { label: t.downloadResume, tag: t.tagAction, run: () => { location.href = RESUME_URL; } },
+    { label: t.downloadResume, tag: t.tagAction, run: () => { location.href = RESUME_URLS[currentLang()]; } },
     { label: t.switchLang, tag: t.tagAction, run: toggleLang },
     { label: t.toggleTheme, tag: t.tagAction, run: toggleTheme },
     { label: t.backToTop, tag: t.tagAction, run: () => scrollToTarget('#top') },
