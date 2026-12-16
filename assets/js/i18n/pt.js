@@ -29,7 +29,7 @@ export default {
     'hero.value': 'Construo sistemas em Java e Angular de ponta a ponta: microsserviços em Quarkus e Spring Boot com Hibernate, Kafka e RabbitMQ, modelagem de dados em PostgreSQL e telas em Angular com PrimeNG, publicados com Docker e Jenkins.',
     'hero.now': 'Hoje na <strong>IDS Software</strong> (Volaris Group · Constellation Software), em uma suíte de saúde pública usada por municípios brasileiros.',
     'hero.viewWork': 'Ver projetos',
-    'hero.photoAlt': 'Bernardo Patriarca, de óculos e camiseta preta, tirando uma foto no espelho com o celular',
+    'hero.photoAlt': 'Bernardo Patriarca, de camiseta preta, tirando uma foto no espelho com o celular',
     'a11y.github': 'GitHub (abre em nova aba)',
     'a11y.linkedin': 'LinkedIn (abre em nova aba)',
     'a11y.email': 'Enviar e-mail para bernardopatriarca2026@gmail.com',
