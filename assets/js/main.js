@@ -35,6 +35,16 @@ if (gh) {
     }, { rootMargin: '400px' }).observe(gh);
 }
 
+// Project screen reels: wired up when the cards get close
+const projects = $('.projects');
+if (projects) {
+    new IntersectionObserver((entries, obs) => {
+        if (!entries[0].isIntersecting) return;
+        obs.disconnect();
+        import('./components/reel.js').then(m => m.initReels());
+    }, { rootMargin: '600px' }).observe(projects);
+}
+
 // Aurora WebGL background: desktop only, never with reduced motion or Save-Data
 const wantsAurora = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 960px)').matches
     && !prefersReducedMotion()

@@ -545,55 +545,181 @@
         </article>
 
         <!-- To add a project: copy one <li class="project card"> below, add its images to assets/img/work/
-             (480/960/1440 AVIF + WebP, 960 JPG) and its Portuguese text to assets/js/i18n/pt.js -->
+             (name-1..n, 480/960/1440 AVIF + WebP, 960 JPG, 16:10) and its Portuguese text to assets/js/i18n/pt.js -->
         <h3 class="subhead" data-i18n="work.other">Other projects</h3>
         <ul class="projects" role="list">
           <li class="project card">
-            <picture>
-              <source type="image/avif" srcset="/assets/img/work/catalogo-480.avif 480w, /assets/img/work/catalogo-960.avif 960w, /assets/img/work/catalogo-1440.avif 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
-              <source type="image/webp" srcset="/assets/img/work/catalogo-480.webp 480w, /assets/img/work/catalogo-960.webp 960w, /assets/img/work/catalogo-1440.webp 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
-              <img src="/assets/img/work/catalogo-960.jpg" width="960" height="1078" loading="lazy" decoding="async"
-                alt="Catalog dashboard: a featured title, totals for films, series and ratings, and a chart of titles by genre"
-                data-i18n-attr="alt:p1.alt" />
-            </picture>
+            <div class="reel" data-reel role="region" aria-roledescription="carousel"
+              aria-label="Screens of the movie and series catalog" data-i18n-attr="aria-label:p1.reel;aria-roledescription:reel.role">
+              <div class="reel-track" aria-live="off">
+                <figure class="reel-slide is-active">
+                  <picture>
+                    <source type="image/avif" srcset="/assets/img/work/catalogo-1-480.avif 480w, /assets/img/work/catalogo-1-960.avif 960w, /assets/img/work/catalogo-1-1440.avif 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
+                    <source type="image/webp" srcset="/assets/img/work/catalogo-1-480.webp 480w, /assets/img/work/catalogo-1-960.webp 960w, /assets/img/work/catalogo-1-1440.webp 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
+                    <img src="/assets/img/work/catalogo-1-960.jpg" width="960" height="600" loading="lazy" decoding="async"
+                      alt="Home page: a featured title over its backdrop and the Top 10 row"
+                      data-i18n-attr="alt:p1.s1.alt" />
+                  </picture>
+                  <figcaption class="reel-cap"><span class="reel-num">01</span> <span data-i18n="p1.s1">Home</span></figcaption>
+                </figure>
+                <figure class="reel-slide" aria-hidden="true">
+                  <picture>
+                    <source type="image/avif" srcset="/assets/img/work/catalogo-2-480.avif 480w, /assets/img/work/catalogo-2-960.avif 960w, /assets/img/work/catalogo-2-1440.avif 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
+                    <source type="image/webp" srcset="/assets/img/work/catalogo-2-480.webp 480w, /assets/img/work/catalogo-2-960.webp 960w, /assets/img/work/catalogo-2-1440.webp 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
+                    <img src="/assets/img/work/catalogo-2-960.jpg" width="960" height="600" loading="lazy" decoding="async"
+                      alt="Movies and series grid with type, genre, year and rating filters"
+                      data-i18n-attr="alt:p1.s2.alt" />
+                  </picture>
+                  <figcaption class="reel-cap"><span class="reel-num">02</span> <span data-i18n="p1.s2">Browse</span></figcaption>
+                </figure>
+                <figure class="reel-slide" aria-hidden="true">
+                  <picture>
+                    <source type="image/avif" srcset="/assets/img/work/catalogo-3-480.avif 480w, /assets/img/work/catalogo-3-960.avif 960w, /assets/img/work/catalogo-3-1440.avif 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
+                    <source type="image/webp" srcset="/assets/img/work/catalogo-3-480.webp 480w, /assets/img/work/catalogo-3-960.webp 960w, /assets/img/work/catalogo-3-1440.webp 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
+                    <img src="/assets/img/work/catalogo-3-960.jpg" width="960" height="600" loading="lazy" decoding="async"
+                      alt="Title page with poster, rating, synopsis and credits"
+                      data-i18n-attr="alt:p1.s3.alt" />
+                  </picture>
+                  <figcaption class="reel-cap"><span class="reel-num">03</span> <span data-i18n="p1.s3">Title</span></figcaption>
+                </figure>
+                <figure class="reel-slide" aria-hidden="true">
+                  <picture>
+                    <source type="image/avif" srcset="/assets/img/work/catalogo-4-480.avif 480w, /assets/img/work/catalogo-4-960.avif 960w, /assets/img/work/catalogo-4-1440.avif 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
+                    <source type="image/webp" srcset="/assets/img/work/catalogo-4-480.webp 480w, /assets/img/work/catalogo-4-960.webp 960w, /assets/img/work/catalogo-4-1440.webp 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
+                    <img src="/assets/img/work/catalogo-4-960.jpg" width="960" height="600" loading="lazy" decoding="async"
+                      alt="Cast member page listing their films in the catalog"
+                      data-i18n-attr="alt:p1.s4.alt" />
+                  </picture>
+                  <figcaption class="reel-cap"><span class="reel-num">04</span> <span data-i18n="p1.s4">Person</span></figcaption>
+                </figure>
+              </div>
+              <div class="reel-ui" hidden>
+                <div class="reel-dots"></div>
+                <button class="reel-toggle" type="button"><span class="reel-icon" aria-hidden="true"></span></button>
+              </div>
+            </div>
             <div class="project-body">
               <h4 data-i18n="p1.title">Movie and series catalog</h4>
-              <p data-i18n="p1.desc">Catalog with titles, genres and cast, ratings with comments, a statistics dashboard and advanced search.</p>
+              <p data-i18n="p1.desc">Movie and series catalog with ratings and cast, browsed in rows by genre and a Top 10, with search filters kept in the URL, a filmography page for each person and CSV export.</p>
               <ul class="chips" role="list" aria-label="Stack">
-                <li class="chip">Java</li><li class="chip">Quarkus</li><li class="chip">Angular</li><li class="chip">PrimeNG</li><li class="chip">PostgreSQL</li><li class="chip">Flyway</li>
+                <li class="chip">Java</li><li class="chip">Quarkus</li><li class="chip">Angular</li><li class="chip">PrimeNG</li><li class="chip">PostgreSQL</li><li class="chip">Flyway</li><li class="chip">Docker</li>
               </ul>
               <!-- TODO(bernardo): live demo URL if you deploy it -->
               <a class="link project-link" href="https://github.com/BernardoPatriarca/catalogo-filmes-series" target="_blank" rel="noopener" data-i18n="p1.code">Code<span class="sr-only"> for the movie and series catalog</span> ↗</a>
             </div>
           </li>
           <li class="project card">
-            <picture>
-              <source type="image/avif" srcset="/assets/img/work/multi-480.avif 480w, /assets/img/work/multi-960.avif 960w, /assets/img/work/multi-1440.avif 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
-              <source type="image/webp" srcset="/assets/img/work/multi-480.webp 480w, /assets/img/work/multi-960.webp 960w, /assets/img/work/multi-1440.webp 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
-              <img src="/assets/img/work/multi-960.jpg" width="960" height="853" loading="lazy" decoding="async"
-                alt="Reports screen with summary cards, a six-month income and expense chart and spending by category"
-                data-i18n-attr="alt:p2.alt" />
-            </picture>
+            <div class="reel" data-reel role="region" aria-roledescription="carousel"
+              aria-label="Screens of Prumo" data-i18n-attr="aria-label:p2.reel;aria-roledescription:reel.role">
+              <div class="reel-track" aria-live="off">
+                <figure class="reel-slide is-active">
+                  <picture>
+                    <source type="image/avif" srcset="/assets/img/work/prumo-1-480.avif 480w, /assets/img/work/prumo-1-960.avif 960w, /assets/img/work/prumo-1-1440.avif 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
+                    <source type="image/webp" srcset="/assets/img/work/prumo-1-480.webp 480w, /assets/img/work/prumo-1-960.webp 960w, /assets/img/work/prumo-1-1440.webp 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
+                    <img src="/assets/img/work/prumo-1-960.jpg" width="960" height="600" loading="lazy" decoding="async"
+                      alt="Dashboard with month balance, six-month cash flow and items that need attention"
+                      data-i18n-attr="alt:p2.s1.alt" />
+                  </picture>
+                  <figcaption class="reel-cap"><span class="reel-num">01</span> <span data-i18n="p2.s1">Dashboard</span></figcaption>
+                </figure>
+                <figure class="reel-slide" aria-hidden="true">
+                  <picture>
+                    <source type="image/avif" srcset="/assets/img/work/prumo-2-480.avif 480w, /assets/img/work/prumo-2-960.avif 960w, /assets/img/work/prumo-2-1440.avif 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
+                    <source type="image/webp" srcset="/assets/img/work/prumo-2-480.webp 480w, /assets/img/work/prumo-2-960.webp 960w, /assets/img/work/prumo-2-1440.webp 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
+                    <img src="/assets/img/work/prumo-2-960.jpg" width="960" height="600" loading="lazy" decoding="async"
+                      alt="Finance list of monthly payables and receivables with status"
+                      data-i18n-attr="alt:p2.s2.alt" />
+                  </picture>
+                  <figcaption class="reel-cap"><span class="reel-num">02</span> <span data-i18n="p2.s2">Finance</span></figcaption>
+                </figure>
+                <figure class="reel-slide" aria-hidden="true">
+                  <picture>
+                    <source type="image/avif" srcset="/assets/img/work/prumo-3-480.avif 480w, /assets/img/work/prumo-3-960.avif 960w, /assets/img/work/prumo-3-1440.avif 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
+                    <source type="image/webp" srcset="/assets/img/work/prumo-3-480.webp 480w, /assets/img/work/prumo-3-960.webp 960w, /assets/img/work/prumo-3-1440.webp 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
+                    <img src="/assets/img/work/prumo-3-960.jpg" width="960" height="600" loading="lazy" decoding="async"
+                      alt="Inventory table with stock against the minimum for each product"
+                      data-i18n-attr="alt:p2.s3.alt" />
+                  </picture>
+                  <figcaption class="reel-cap"><span class="reel-num">03</span> <span data-i18n="p2.s3">Inventory</span></figcaption>
+                </figure>
+                <figure class="reel-slide" aria-hidden="true">
+                  <picture>
+                    <source type="image/avif" srcset="/assets/img/work/prumo-4-480.avif 480w, /assets/img/work/prumo-4-960.avif 960w, /assets/img/work/prumo-4-1440.avif 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
+                    <source type="image/webp" srcset="/assets/img/work/prumo-4-480.webp 480w, /assets/img/work/prumo-4-960.webp 960w, /assets/img/work/prumo-4-1440.webp 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
+                    <img src="/assets/img/work/prumo-4-960.jpg" width="960" height="600" loading="lazy" decoding="async"
+                      alt="Product page with stock, price and movement history"
+                      data-i18n-attr="alt:p2.s4.alt" />
+                  </picture>
+                  <figcaption class="reel-cap"><span class="reel-num">04</span> <span data-i18n="p2.s4">Product</span></figcaption>
+                </figure>
+              </div>
+              <div class="reel-ui" hidden>
+                <div class="reel-dots"></div>
+                <button class="reel-toggle" type="button"><span class="reel-icon" aria-hidden="true"></span></button>
+              </div>
+            </div>
             <div class="project-body">
-              <h4>Multi Plataform</h4>
-              <p data-i18n="p2.desc">Login and user management for web and mobile from one codebase, with JWT auth on a Spring Boot API.</p>
+              <h4>Prumo</h4>
+              <p data-i18n="p2.desc">Inventory and cash-flow app for small shops, on the web and as an Android/iOS app from one Angular and Ionic codebase, with barcode scanning and JWT auth on a Spring Boot API.</p>
               <ul class="chips" role="list" aria-label="Stack">
-                <li class="chip">Java</li><li class="chip">Spring Boot</li><li class="chip">Angular</li><li class="chip">Ionic</li><li class="chip">PostgreSQL</li><li class="chip">Flyway</li>
+                <li class="chip">Java</li><li class="chip">Spring Boot</li><li class="chip">Angular</li><li class="chip">Ionic</li><li class="chip">Capacitor</li><li class="chip">PostgreSQL</li>
               </ul>
-              <a class="link project-link" href="https://github.com/BernardoPatriarca/multi-plataform" target="_blank" rel="noopener" data-i18n="p2.code">Code<span class="sr-only"> for Multi Plataform</span> ↗</a>
+              <a class="link project-link" href="https://github.com/BernardoPatriarca/multi-plataform" target="_blank" rel="noopener" data-i18n="p2.code">Code<span class="sr-only"> for Prumo</span> ↗</a>
             </div>
           </li>
           <li class="project card">
-            <picture>
-              <source type="image/avif" srcset="/assets/img/work/prime-480.avif 480w, /assets/img/work/prime-960.avif 960w, /assets/img/work/prime-1440.avif 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
-              <source type="image/webp" srcset="/assets/img/work/prime-480.webp 480w, /assets/img/work/prime-960.webp 960w, /assets/img/work/prime-1440.webp 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
-              <img src="/assets/img/work/prime-960.jpg" width="960" height="600" loading="lazy" decoding="async"
-                alt="CRM dashboard with revenue, pipeline and win-rate cards and a 12-month trend chart"
-                data-i18n-attr="alt:p3.alt" />
-            </picture>
+            <div class="reel" data-reel role="region" aria-roledescription="carousel"
+              aria-label="Screens of Prime CRM" data-i18n-attr="aria-label:p3.reel;aria-roledescription:reel.role">
+              <div class="reel-track" aria-live="off">
+                <figure class="reel-slide is-active">
+                  <picture>
+                    <source type="image/avif" srcset="/assets/img/work/prime-1-480.avif 480w, /assets/img/work/prime-1-960.avif 960w, /assets/img/work/prime-1-1440.avif 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
+                    <source type="image/webp" srcset="/assets/img/work/prime-1-480.webp 480w, /assets/img/work/prime-1-960.webp 960w, /assets/img/work/prime-1-1440.webp 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
+                    <img src="/assets/img/work/prime-1-960.jpg" width="960" height="600" loading="lazy" decoding="async"
+                      alt="Sales dashboard with revenue, pipeline and win rate, a 12-month chart with forecast and the funnel by stage"
+                      data-i18n-attr="alt:p3.s1.alt" />
+                  </picture>
+                  <figcaption class="reel-cap"><span class="reel-num">01</span> <span data-i18n="p3.s1">Dashboard</span></figcaption>
+                </figure>
+                <figure class="reel-slide" aria-hidden="true">
+                  <picture>
+                    <source type="image/avif" srcset="/assets/img/work/prime-2-480.avif 480w, /assets/img/work/prime-2-960.avif 960w, /assets/img/work/prime-2-1440.avif 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
+                    <source type="image/webp" srcset="/assets/img/work/prime-2-480.webp 480w, /assets/img/work/prime-2-960.webp 960w, /assets/img/work/prime-2-1440.webp 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
+                    <img src="/assets/img/work/prime-2-960.jpg" width="960" height="600" loading="lazy" decoding="async"
+                      alt="Opportunity Kanban board with totals and weighted value per stage"
+                      data-i18n-attr="alt:p3.s2.alt" />
+                  </picture>
+                  <figcaption class="reel-cap"><span class="reel-num">02</span> <span data-i18n="p3.s2">Pipeline</span></figcaption>
+                </figure>
+                <figure class="reel-slide" aria-hidden="true">
+                  <picture>
+                    <source type="image/avif" srcset="/assets/img/work/prime-3-480.avif 480w, /assets/img/work/prime-3-960.avif 960w, /assets/img/work/prime-3-1440.avif 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
+                    <source type="image/webp" srcset="/assets/img/work/prime-3-480.webp 480w, /assets/img/work/prime-3-960.webp 960w, /assets/img/work/prime-3-1440.webp 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
+                    <img src="/assets/img/work/prime-3-960.jpg" width="960" height="600" loading="lazy" decoding="async"
+                      alt="Client page with activity timeline, financial summary and open opportunities"
+                      data-i18n-attr="alt:p3.s3.alt" />
+                  </picture>
+                  <figcaption class="reel-cap"><span class="reel-num">03</span> <span data-i18n="p3.s3">Client</span></figcaption>
+                </figure>
+                <figure class="reel-slide" aria-hidden="true">
+                  <picture>
+                    <source type="image/avif" srcset="/assets/img/work/prime-4-480.avif 480w, /assets/img/work/prime-4-960.avif 960w, /assets/img/work/prime-4-1440.avif 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
+                    <source type="image/webp" srcset="/assets/img/work/prime-4-480.webp 480w, /assets/img/work/prime-4-960.webp 960w, /assets/img/work/prime-4-1440.webp 1440w" sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw" />
+                    <img src="/assets/img/work/prime-4-960.jpg" width="960" height="600" loading="lazy" decoding="async"
+                      alt="Login screen with the brand panel on the left"
+                      data-i18n-attr="alt:p3.s4.alt" />
+                  </picture>
+                  <figcaption class="reel-cap"><span class="reel-num">04</span> <span data-i18n="p3.s4">Login</span></figcaption>
+                </figure>
+              </div>
+              <div class="reel-ui" hidden>
+                <div class="reel-dots"></div>
+                <button class="reel-toggle" type="button"><span class="reel-icon" aria-hidden="true"></span></button>
+              </div>
+            </div>
             <div class="project-body">
               <h4>Prime CRM</h4>
-              <p data-i18n="p3.desc">Configurable CRM with authentication, a dashboard and a sales pipeline.</p>
+              <p data-i18n="p3.desc">Configurable CRM for any line of business: clients and contacts, a drag-and-drop sales pipeline, a dashboard with a weighted forecast, role-based permissions and an audit trail.</p>
               <ul class="chips" role="list" aria-label="Stack">
                 <li class="chip">Java</li><li class="chip">Spring Boot</li><li class="chip">Angular</li><li class="chip">PrimeNG</li><li class="chip">PostgreSQL</li>
               </ul>

@@ -23,6 +23,9 @@ const STRINGS = {
         openZela: 'Open the Zela repository',
         openZelaApp: 'Open the Zela live app',
         noResults: 'No matches.',
+        reelPause: 'Pause the screen slideshow',
+        reelPlay: 'Play the screen slideshow',
+        reelShow: (i, n, name) => `Show screen ${i} of ${n}: ${name}`,
         stars: n => `★ ${n}`,
         updated: date => `Updated ${date}`,
         sections: {
@@ -49,6 +52,9 @@ const STRINGS = {
         openZela: 'Abrir o repositório do Zela',
         openZelaApp: 'Abrir o Zela no ar',
         noResults: 'Nada encontrado.',
+        reelPause: 'Pausar a troca de telas',
+        reelPlay: 'Retomar a troca de telas',
+        reelShow: (i, n, name) => `Mostrar tela ${i} de ${n}: ${name}`,
         stars: n => `★ ${n}`,
         updated: date => `Atualizado em ${date}`,
         sections: {

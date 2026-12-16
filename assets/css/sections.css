@@ -449,13 +449,249 @@
     overflow: hidden;
 }
 
-.project img {
+/* screen reel: slides stacked, crossfade with a slow zoom; the bar under
+   each segment is also the timer (see assets/js/components/reel.js) */
+.reel {
+    --reel-dur: 5200ms;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-2);
+}
+
+.reel-track {
+    display: grid;
+    touch-action: pan-y;
+}
+
+.reel-slide {
+    grid-area: 1 / 1;
+    margin: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .9s var(--ease), visibility 0s .9s;
+}
+
+.reel-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .9s var(--ease), visibility 0s;
+    z-index: 1;
+}
+
+.reel img {
     width: 100%;
     aspect-ratio: 16 / 10;
     object-fit: cover;
     object-position: 50% 0;
-    border-bottom: 1px solid var(--line);
-    background: var(--surface-2);
+    transform-origin: 50% 0;
+}
+
+.reel.is-running .reel-slide.is-active img {
+    animation: reel-zoom calc(var(--reel-dur) + 900ms) linear both;
+}
+
+@keyframes reel-zoom {
+    from { transform: scale(1.001); }
+    to { transform: scale(1.06); }
+}
+
+/* bottom scrim so caption and controls read over light screens too */
+.reel::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 46%;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(to top, rgba(5, 4, 26, .82), rgba(5, 4, 26, .35) 45%, transparent);
+    opacity: .9;
+    transition: opacity .3s;
+}
+
+.reel-cap {
+    position: absolute;
+    left: 14px;
+    bottom: 34px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 10px 5px 6px;
+    border: 1px solid rgba(238, 240, 255, .18);
+    border-radius: 999px;
+    background: rgba(14, 12, 43, .62);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #EEF0FF;
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    letter-spacing: .02em;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .5s var(--ease), transform .5s var(--ease);
+}
+
+.reel-slide.is-active .reel-cap {
+    opacity: 1;
+    transform: none;
+    transition-delay: .25s;
+}
+
+.reel-num {
+    display: inline-grid;
+    place-items: center;
+    min-width: 24px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--bp-aurora-500);
+    color: var(--bp-ink-950);
+    font-weight: 700;
+    font-size: .6875rem;
+}
+
+.reel-ui {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 8px 0 10px;
+}
+
+.reel-ui[hidden] {
+    display: none;
+}
+
+.reel-dots {
+    display: flex;
+    flex: 1;
+    gap: 6px;
+}
+
+/* tall hit area, thin visible bar */
+.reel-dot {
+    flex: 1;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.reel-dot i {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 3px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: rgba(238, 240, 255, .28);
+    transition: height .2s;
+}
+
+.reel-dot:hover i,
+.reel-dot:focus-visible i {
+    height: 5px;
+}
+
+.reel-dot i::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--bp-aurora-500);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+}
+
+/* segments already seen stay lit, like a story reel */
+.reel-dot:has(~ .reel-dot[aria-current]) i::after {
+    transform: scaleX(1);
+    opacity: .55;
+}
+
+.reel.is-running .reel-dot[aria-current] i::after {
+    animation: reel-fill var(--reel-dur) linear var(--reel-offset, 0ms) both;
+}
+
+.reel.is-stopped .reel-dot[aria-current] i::after {
+    animation: none;
+    transform: scaleX(1);
+}
+
+.reel.is-paused .reel-dot i::after,
+.reel.is-paused .reel-slide img {
+    animation-play-state: paused;
+}
+
+@keyframes reel-fill {
+    to { transform: scaleX(1); }
+}
+
+.reel-dot:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+    border-radius: 6px;
+}
+
+.reel-toggle {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid rgba(238, 240, 255, .22);
+    border-radius: 50%;
+    background: rgba(14, 12, 43, .55);
+    color: #EEF0FF;
+    cursor: pointer;
+    opacity: .7;
+    transition: opacity .2s, border-color .2s;
+}
+
+.reel-toggle:hover,
+.reel-toggle:focus-visible,
+.reel.is-stopped .reel-toggle {
+    opacity: 1;
+    border-color: var(--bp-aurora-500);
+}
+
+/* pause = two bars, play = triangle */
+.reel-icon {
+    width: 8px;
+    height: 9px;
+    border-inline: 2.5px solid currentColor;
+}
+
+.reel.is-stopped .reel-icon {
+    width: 0;
+    height: 0;
+    margin-left: 2px;
+    border-block: 5px solid transparent;
+    border-inline: 8px solid currentColor;
+    border-inline-end: 0;
+}
+
+.project:hover .reel::after {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reel-slide,
+    .reel-slide.is-active,
+    .reel-cap {
+        transition: none;
+    }
+
+    .reel .reel-slide img {
+        animation: none !important;
+    }
 }
 
 .project-body {
